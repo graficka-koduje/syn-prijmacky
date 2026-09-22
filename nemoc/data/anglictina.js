@@ -1,0 +1,70 @@
+const SUBJECT_KEY = "anglictina";
+const DAYS = [
+  {
+    title: "Day 1 · Irregular verbs",
+    items: [
+      { type: "text", q: "Write the past simple of „go“.", answers: ["went"], explain: "go – went – gone" },
+      { type: "text", q: "Write the past simple of „buy“.", answers: ["bought"], explain: "buy – bought – bought" },
+      { type: "text", q: "Write the past simple of „see“.", answers: ["saw"], explain: "see – saw – seen" },
+      { type: "text", q: "Write the past participle of „eat“.", answers: ["eaten"], explain: "eat – ate – eaten" },
+      { type: "text", q: "Write the past simple of „bring“.", answers: ["brought"], explain: "bring – brought – brought" },
+      { type: "text", q: "Write the past participle of „write“.", answers: ["written"], explain: "write – wrote – written" },
+      { type: "text", q: "Complete: „She ___ (break) her leg last winter.“", answers: ["broke"], explain: "break – broke – broken" },
+      { type: "text", q: "Complete: „Have you ever ___ (be) to London?“", answers: ["been"], explain: "be – was/were – been" },
+      { type: "choice", q: "Which sentence is correct?", options: ["I have went there.", "I have gone there.", "I have go there.", "I have going there."], correct: 1, explain: "Present perfect uses the past participle: gone." },
+    ],
+  },
+  {
+    title: "Day 2 · Pronouns",
+    items: [
+      { type: "text", q: "Fill in the correct personal pronoun: „Tom is my friend. ___ lives near me.“", answers: ["he", "He"], explain: "Tom → he" },
+      { type: "text", q: "Fill in the possessive pronoun: „This book is mine, not ___.“ (belonging to you)", answers: ["yours"], explain: "mine × yours" },
+      { type: "choice", q: "Choose the correct reflexive pronoun: „She hurt ___ while skiing.“", options: ["her", "herself", "hers", "she"], correct: 1, explain: "Reflexive pronoun: herself." },
+      { type: "text", q: "Fill in the object pronoun: „Can you help ___? I don't understand.“ (me)", answers: ["me"], explain: "Object pronoun: me." },
+      { type: "choice", q: "Which sentence uses a possessive correctly?", options: ["This is my sister's cat.", "This is mine sister's cat.", "This is I sister's cat.", "This is me sister's cat."], correct: 0, explain: "„my“ is the possessive adjective before a noun." },
+      { type: "text", q: "Complete with a possessive pronoun: „Is this pencil yours or ___?“ (belonging to me)", answers: ["mine"], explain: "yours × mine" },
+      { type: "choice", q: "Choose the correct possessive form: „___ car is red.“ (belonging to Peter)", options: ["Peter", "Peters", "Peter's", "Peters'"], correct: 2, explain: "Singular possessive: Peter's." },
+      { type: "text", q: "Fill in: „They live in London. ___ house is very big.“", answers: ["their", "Their"], explain: "they → their" },
+    ],
+  },
+  {
+    title: "Day 3 · Tenses review",
+    items: [
+      { type: "text", q: "Complete with present simple: „She usually ___ (get up) at 7.“", answers: ["gets up"], explain: "3rd person singular: gets up" },
+      { type: "text", q: "Complete with present continuous: „Look! It ___ (rain).“", answers: ["is raining"], explain: "Action happening now: is raining" },
+      { type: "text", q: "Complete with past simple: „Yesterday we ___ (visit) our grandparents.“", answers: ["visited"], explain: "Regular verb: visited" },
+      { type: "choice", q: "Which sentence is correct?", options: ["I am living here since 2020.", "I have lived here since 2020.", "I lived here since 2020.", "I live here since 2020."], correct: 1, explain: "„since“ with an unfinished period uses present perfect." },
+      { type: "text", q: "Complete with future (will): „I think it ___ (rain) tomorrow.“", answers: ["will rain"], explain: "Prediction: will rain" },
+      { type: "choice", q: "Choose the correct question:", options: ["Where you go yesterday?", "Where did you go yesterday?", "Where you went yesterday?", "Where you did go yesterday?"], correct: 1, explain: "Past simple question: did + subject + base form." },
+      { type: "text", q: "Complete: „While I ___ (cook), the phone rang.“", answers: ["was cooking"], explain: "Past continuous for an interrupted action: was cooking" },
+      { type: "choice", q: "Which sentence describes a habit?", options: ["He is playing football now.", "He plays football every Sunday.", "He played football yesterday.", "He has played football."], correct: 1, explain: "Present simple + „every Sunday“ = habit." },
+    ],
+  },
+  {
+    title: "Day 4 · Vocabulary & speaking: holidays, adrenaline sports",
+    items: [
+      { type: "text", q: "What do we call a holiday spent relaxing by the sea?", answers: ["beach holiday", "seaside holiday"], explain: "beach holiday / seaside holiday" },
+      { type: "text", q: "Name one adrenaline / extreme sport.", answers: ["bungee jumping", "skydiving", "rafting", "rock climbing", "paragliding", "surfing", "snowboarding", "skydiving.", "bungee jumping."], explain: "e.g. bungee jumping, skydiving, rafting, rock climbing…" },
+      { type: "choice", q: "What does „to go camping“ mean?", options: ["to sleep in a tent outdoors", "to stay in a five-star hotel", "to fly on holiday", "to visit a museum"], correct: 0, explain: "Camping = sleeping outdoors, usually in a tent." },
+      { type: "text", q: "Complete: „I'm really into extreme sports, I love the ___ (excitement caused by danger).“", answers: ["adrenaline"], explain: "adrenaline" },
+      { type: "choice", q: "Which word means „brave, not afraid of danger“?", options: ["cautious", "fearless", "nervous", "lazy"], correct: 1, explain: "fearless = brave, not afraid" },
+      { type: "text", q: "Translate into English: „Příští léto pojedu na dovolenou k moři.“", answers: ["next summer i will go on holiday to the sea", "next summer i am going on holiday to the sea", "next summer i'm going to go on holiday to the seaside", "next summer i will go on holiday to the seaside"], explain: "Next summer I will go on holiday to the sea." },
+      { type: "choice", q: "What is the opposite of „exciting“?", options: ["boring", "interesting", "dangerous", "amazing"], correct: 0, explain: "exciting × boring" },
+      { type: "text", q: "Name a place where people usually go camping or hiking.", answers: ["mountains", "forest", "countryside", "national park", "campsite"], explain: "e.g. mountains, forest, countryside, national park…" },
+    ],
+  },
+  {
+    title: "Day 5 · Mixed review test",
+    items: [
+      { type: "text", q: "Write the past simple of „take“.", answers: ["took"], explain: "take – took – taken" },
+      { type: "choice", q: "Choose the correct pronoun: „Give the book to ___.“ (I)", options: ["I", "me", "my", "mine"], correct: 1, explain: "Object pronoun after „to“: me." },
+      { type: "text", q: "Complete: „By the time we arrived, the film ___ (already/start).“", answers: ["had already started"], explain: "Past perfect for an earlier past action: had already started" },
+      { type: "choice", q: "Which sentence is present perfect?", options: ["I saw that film.", "I have seen that film.", "I see that film.", "I was seeing that film."], correct: 1, explain: "have/has + past participle = present perfect." },
+      { type: "text", q: "Write the past participle of „speak“.", answers: ["spoken"], explain: "speak – spoke – spoken" },
+      { type: "text", q: "Complete the first conditional: „If it ___ (rain) tomorrow, we will stay at home.“", answers: ["rains"], explain: "First conditional: if + present simple, will + base form." },
+      { type: "choice", q: "Choose the correct possessive: „That is ___ dog.“ (belonging to them)", options: ["they", "their", "theirs", "them"], correct: 1, explain: "Possessive adjective before a noun: their." },
+      { type: "text", q: "Complete the irregular verb triple: swim – ___ – swum.", answers: ["swam"], explain: "swim – swam – swum" },
+      { type: "choice", q: "Which sentence is grammatically correct?", options: ["She don't like coffee.", "She doesn't like coffee.", "She not like coffee.", "She isn't like coffee."], correct: 1, explain: "3rd person negative: doesn't + base form." },
+    ],
+  },
+];
