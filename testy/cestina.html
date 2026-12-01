@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čeština – cvičný test k přijímačkám</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d9dee8;--bg:#f5f7fb;--acc:#2f5bd3;--good:#1f9d55;--part:#d99a00;--bad:#d64545;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:.2em 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.big{font-size:20px}
+button{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+.clock{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--bad)}
+.intro{background:#eef2fb;border-left:5px solid var(--acc);border-radius:10px;padding:14px 18px;margin:22px 0 8px}
+.intro .lab{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--acc);text-transform:uppercase;display:block;margin-bottom:4px}
+.q{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.q.good{border-color:var(--good)} .q.part{border-color:var(--part)} .q.bad{border-color:var(--bad)} .q.self{border-color:var(--acc)}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.qn{background:var(--ink);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700}
+.pts{font-size:14px;color:var(--muted)}
+.ans{margin-top:10px}
+.inp{font:inherit;font-size:20px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;width:170px}
+.inp.wide{width:320px;max-width:100%}
+.inp:focus,.sel:focus{outline:none;border-color:var(--acc)}
+.unit{color:var(--muted)}
+.sel{font:inherit;font-size:18px;padding:4px 8px;border:2px solid var(--line);border-radius:8px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{display:block;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6ff}
+.optlist{margin:8px 0;padding:8px 12px;background:#fafbfd;border-radius:8px}
+table.tf{width:100%;border-collapse:collapse;margin-top:8px}
+table.tf td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:middle}
+.ik{font-weight:700;width:46px}.ic{white-space:nowrap;width:150px;text-align:right}
+.yn{margin-left:6px;cursor:pointer}
+.pos{display:inline-block;margin:4px 10px 4px 0}
+.tip{font-size:15px;color:var(--muted);margin-top:6px}
+.fb{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:16px}
+.sol{margin-top:6px;background:#fafbfd;border-radius:8px;padding:8px 12px}
+.sol summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.selfsc .opt{margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.math{font-size:21px;margin:6px 0}
+#results{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border-radius:20px;padding:2px 10px;font-size:14px;font-weight:600;color:#fff}
+.chip.good{background:var(--good)}.chip.part{background:var(--part)}.chip.bad{background:var(--bad)}.chip.self{background:var(--acc)}
+.small{font-size:14px;color:var(--muted)}
+.warn{color:var(--bad);font-weight:600}
+.txt p{margin:.4em 0}
+.n{font-size:12px;color:var(--muted);vertical-align:super;margin-right:2px}
+u{text-decoration-thickness:2px}
+svg{max-width:100%;height:auto}
+.fig{text-align:center;margin:8px 0}
+ul.rules{padding-left:22px}
+</style>
+</head>
+<body>
+<div id="startScreen" class="wrap">
+  <div class="card">
+    <h1>Čeština – cvičný test k přijímačkám</h1>
+    <p class="big"><b>30 úloh · 70 minut · max. 50 bodů</b></p>
+<ul class="rules"><li>Stejné typy úloh jako u jednotné přijímací zkoušky CERMAT – jen jiné texty.</li>
+<li><b>Bez slovníku a Pravidel.</b></li>
+<li>Nejdřív si vždy přečti výchozí text (modrý rámeček).</li>
+<li>Do políček piš <b>spisovně a s diakritikou</b>.</li>
+<li>Po spuštění běží čas. Na konci uvidíš body a vysvětlení.</li></ul>
+    <p><button onclick="start()">Spustit test a časomíru</button></p>
+    <p id="hist" class="small"></p>
+  </div>
+</div>
+<div id="main" style="display:none">
+  <div class="bar"><b>Čeština</b><span id="clock" class="clock"></span></div>
+  <div class="wrap">
+    <div id="results" class="card"></div>
+    <div id="test"></div>
+    <div id="submitBox" class="card" style="text-align:center"><button onclick="askSubmit(this)">Odevzdat test</button><p class="small">Až uplyne čas, test se odevzdá sám.</p></div>
+  </div>
+</div>
+<script>
+// ===== Engine for cvičný test =====
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function kid(k){return String(k).replace(/\./g,'_');}
+var LET='ABCDEF';
+var ST={submitted:false,endAt:0,timer:null,selfPts:{}};
+
+function normText(s){return (s||'').toLowerCase().replace(/[„“"'.,!?;:()]/g,' ').replace(/\s+/g,' ').trim();}
+function parseNum(s){
+  s=(s||'').replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.').replace(/^[a-zA-Zφωα]+=/,'');
+  s=s.replace(/[^0-9.\/\-+]+$/,'').replace(/\.+$/,'');
+  if(s==='') return NaN;
+  var m=s.match(/^([-+]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if(m) return parseFloat(m[1])/parseFloat(m[2]);
+  if(!/^[-+]?\d+(\.\d+)?$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function makeExpr(src){
+  var s=(src||'').replace(/\s+/g,'').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[·×⋅]/g,'*').replace(/:/g,'/').replace(/−/g,'-').replace(/,/g,'.');
+  var i=0;
+  function primary(){
+    var c=s[i];
+    if(c==='('){i++;var e=expr();if(s[i]!==')')throw 'p';i++;return e;}
+    if(c&&/\d/.test(c)){var m=s.slice(i).match(/^\d+(\.\d+)?/);i+=m[0].length;var v=parseFloat(m[0]);return function(){return v;};}
+    if(c&&/[a-z]/i.test(c)){i++;var n=c.toLowerCase();return function(env){if(!(n in env))throw 'v';return env[n];};}
+    throw 'x';
+  }
+  function power(){var b=primary();if(s[i]==='^'){i++;var e=unary();return function(env){return Math.pow(b(env),e(env));};}return b;}
+  function unary(){if(s[i]==='-'){i++;var u=unary();return function(env){return -u(env);};}if(s[i]==='+'){i++;return unary();}return power();}
+  function term(){
+    var f=unary();
+    while(i<s.length){
+      var c=s[i];
+      if(c==='*'||c==='/'){i++;var g=unary();f=(function(a,g,c){return c==='*'?function(env){return a(env)*g(env);}:function(env){return a(env)/g(env);};})(f,g,c);}
+      else if(c==='('||/[a-z0-9]/i.test(c)){var g2=power();f=(function(a,g){return function(env){return a(env)*g(env);};})(f,g2);}
+      else break;
+    }
+    return f;
+  }
+  function expr(){
+    var f=term();
+    while(s[i]==='+'||s[i]==='-'){var c=s[i++];var g=term();f=(function(a,g,c){return c==='+'?function(env){return a(env)+g(env);}:function(env){return a(env)-g(env);};})(f,g,c);}
+    return f;
+  }
+  var e=expr(); if(i!==s.length) throw 'end'; return e;
+}
+function equiv(a,b,vars){
+  try{
+    var fa=makeExpr(a), fb=makeExpr(b);
+    var pts=[1.37,-2.71,0.53,3.19,-0.77];
+    for(var k=0;k<pts.length;k++){
+      var env={};vars.forEach(function(v,j){env[v]=pts[(k+j)%pts.length]+j*0.31;});
+      var x=fa(env),y=fb(env);
+      if(!isFinite(x)||Math.abs(x-y)>1e-7*Math.max(1,Math.abs(y))) return false;
+    }
+    return true;
+  }catch(e){return false;}
+}
+function timeNorm(s){var m=(s||'').match(/(\d{1,2})\D+(\d{2})/);return m?(parseInt(m[1],10)+':'+m[2]):'';}
+
+// ---------- render ----------
+function head(q){return '<div class="qh"><span class="qn">'+q.key+'</span><span class="pts">max. '+q.pts+' '+(q.pts===1?'bod':(q.pts<5?'body':'bodů'))+'</span></div>';}
+function inputBox(id,unit,wide){return '<input class="inp'+(wide?' wide':'')+'" id="'+id+'" autocomplete="off" spellcheck="false"> <span class="unit">'+(unit||'')+'</span>';}
+function radios(name,opts){var h='<div class="opts">';opts.forEach(function(o,j){h+='<label class="opt"><input type="radio" name="'+name+'" value="'+j+'"><b>'+LET[j]+')</b> '+o+'</label>';});return h+'</div>';}
+function letterSelect(id,n){var h='<select class="sel" id="'+id+'"><option value="">–</option>';for(var j=0;j<n;j++)h+='<option value="'+j+'">'+LET[j]+'</option>';return h+'</select>';}
+
+function renderQ(q){
+  var id='in-'+kid(q.key);
+  var h='<div class="q" id="q-'+kid(q.key)+'">'+head(q)+'<div class="p">'+q.prompt+'</div>';
+  if(q.postup) h+='<div class="tip">✏️ Postup piš na papír. Sem napiš jen výsledek.</div>';
+  switch(q.type){
+    case 'num': case 'time': case 'expr': case 'text': case 'words':
+      h+='<div class="ans">'+(q.pre||'')+inputBox(id,q.unit,q.wide)+'</div>';break;
+    case 'pair':
+      h+='<div class="ans">'+q.vars.map(function(v,j){return v+' = '+inputBox(id+'_'+j,'',false);}).join(' &nbsp; ')+'</div>';break;
+    case 'choice': h+=radios(id,q.opts);break;
+    case 'multi':
+      if(q.opts) h+='<div class="optlist">'+q.opts.map(function(o,j){return '<div><b>'+LET[j]+')</b> '+o+'</div>';}).join('')+'</div>';
+      h+='<table class="tf">';
+      q.items.forEach(function(it,j){
+        var iid=id+'_'+j;
+        h+='<tr><td class="ik">'+it.key+'</td><td>'+it.text+'</td><td class="ic">';
+        if(q.opts) h+=letterSelect(iid,q.opts.length);
+        else h+='<label class="yn"><input type="radio" name="'+iid+'" value="1"> ANO</label> <label class="yn"><input type="radio" name="'+iid+'" value="0"> NE</label>';
+        h+='</td></tr>';
+      });
+      h+='</table>';break;
+    case 'order':
+      h+='<div class="optlist">'+q.parts.map(function(o,j){return '<div><b>'+LET[j]+')</b> '+o+'</div>';}).join('')+'</div><div class="ans">';
+      for(var j=0;j<q.parts.length;j++) h+='<span class="pos">'+(j+1)+'. '+letterSelect(id+'_'+j,q.parts.length)+'</span> ';
+      h+='</div>';break;
+    case 'fixes':
+      h+='<div class="ans">';for(var k=0;k<q.n;k++) h+=inputBox(id+'_'+k,'',false)+' ';h+='</div>';break;
+    case 'self':
+      h+='<div class="tip">📐 Rýsuj na papír. Body si přidělíš sám po odevzdání podle kontroly.</div>';break;
+  }
+  return h+'</div>';
+}
+function render(){
+  var h='';
+  TEST.blocks.forEach(function(b){ if(b.intro) h+='<div class="intro">'+b.intro+'</div>'; else h+=renderQ(b); });
+  document.getElementById('test').innerHTML=h;
+}
+function val(id){var e=document.getElementById(id);return e?e.value:'';}
+function radioVal(name){var e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:'';}
+
+// ---------- scoring ----------
+function scoreQ(q){
+  var id='in-'+kid(q.key), r={max:q.pts,earned:0,your:'',correct:q.show||''};
+  switch(q.type){
+    case 'num': r.your=val(id); var v=parseNum(r.your); var red=true; var fm=(r.your||'').replace(/\s/g,'').match(/(\d+)\/(\d+)/);
+      if(fm){var ga=+fm[1],gb=+fm[2];while(gb){var tt=gb;gb=ga%gb;ga=tt;} if(ga>1) red=false;}
+      if(!isNaN(v)&&Math.abs(v-q.ans)<1e-6&&red) r.earned=q.pts; break;
+    case 'time': r.your=val(id); if(timeNorm(r.your)===q.ans) r.earned=q.pts; break;
+    case 'expr': r.your=val(id); var y=r.your;
+      if(equiv(y,q.ans,q.vars)&&(!q.factor||/\)\s*[*·]?\s*\(/.test(y))&&(!q.noParen||y.indexOf('(')<0)) r.earned=q.pts; break;
+    case 'text': r.your=val(id); var t=normText(r.your);
+      if(q.accept.some(function(a){return normText(a)===t;})||(q.contains&&q.contains.test(t))) r.earned=q.pts; break;
+    case 'words': r.your=val(id); var w=normText(r.your).split(' ').sort().join(' ');
+      if(q.accept.some(function(a){return normText(a).split(' ').sort().join(' ')===w;})) r.earned=q.pts; break;
+    case 'pair': var ok=0,ys=[];q.vars.forEach(function(v,j){var s=val(id+'_'+j);ys.push(v+' = '+(s||'–'));var n=parseNum(s);if(!isNaN(n)&&Math.abs(n-q.ans[j])<1e-6)ok++;});
+      r.your=ys.join(', '); r.earned= ok===q.vars.length?q.pts:(ok>0?1:0); break;
+    case 'choice': var c=radioVal(id); r.your=c===''?'':LET[+c]; r.correct=LET[q.ans]+') '+q.opts[q.ans]; if(c!==''&&+c===q.ans) r.earned=q.pts; break;
+    case 'multi': var n=0,ys2=[],cs=[];
+      q.items.forEach(function(it,j){var iid=id+'_'+j;var a=q.opts?val(iid):radioVal(iid);
+        var lab=a===''?'–':(q.opts?LET[+a]:(a==='1'?'ANO':'NE'));
+        var cor=q.opts?LET[it.ans]:(it.ans?'ANO':'NE');
+        ys2.push(it.key+': '+lab);cs.push(it.key+': '+cor);
+        if(a!==''&&(q.opts?+a===it.ans:(a==='1')===it.ans))n++;});
+      r.your=ys2.join(', ');r.correct=cs.join(', ');
+      r.earned=q.perItem?n*q.perItem:(q.scheme[n]||0);break;
+    case 'order': var n2=0,ys3=[];
+      for(var j=0;j<q.parts.length;j++){var a2=val(id+'_'+j);ys3.push(a2===''?'–':LET[+a2]);if(a2!==''&&+a2===q.ans[j])n2++;}
+      r.your=ys3.join(' – ');r.correct=q.ans.map(function(x){return LET[x];}).join(' – ');r.earned=n2*q.perPos;break;
+    case 'fixes': var used={},n3=0,ys4=[];
+      for(var k=0;k<q.n;k++){var s2=val(id+'_'+k);ys4.push(s2||'–');var t2=normText(s2);
+        if(q.accept.indexOf(t2)>=0&&!used[t2]){used[t2]=1;n3++;}}
+      r.your=ys4.join(', ');r.correct=q.accept.join(', ');r.earned=n3;break;
+    case 'self': r.self=true; r.earned=ST.selfPts[q.key]||0; break;
+  }
+  return r;
+}
+function fmt(x){return String(Math.round(x*10)/10).replace('.',',');}
+
+function submit(){
+  if(ST.submitted) return;
+  ST.submitted=true; clearInterval(ST.timer);
+  document.querySelectorAll('#test input, #test select').forEach(function(e){e.disabled=true;});
+  document.getElementById('submitBox').style.display='none';
+  showResults();
+  try{var hist=JSON.parse(localStorage.getItem(TEST.storeKey)||'[]');hist.push({d:new Date().toLocaleString('cs-CZ'),s:ST.lastTotal});localStorage.setItem(TEST.storeKey,JSON.stringify(hist.slice(-20)));}catch(e){}
+}
+function showResults(){
+  var total=0, rows='', pend=false;
+  TEST.blocks.forEach(function(q){
+    if(q.intro) return;
+    var r=scoreQ(q); total+=r.earned;
+    var box=document.getElementById('q-'+kid(q.key));
+    var cls=r.self?'self':(r.earned>=r.max?'good':(r.earned>0?'part':'bad'));
+    box.classList.remove('good','part','bad','self'); box.classList.add(cls);
+    var fb=box.querySelector('.fb'); if(!fb){fb=document.createElement('div');fb.className='fb';box.appendChild(fb);}
+    var h='';
+    if(r.self){
+      pend=pend||!(q.key in ST.selfPts);
+      h+='<div class="sol">'+q.solution+'</div><div class="selfsc"><b>Kolik bodů si dáš?</b> ';
+      q.selfOpts.forEach(function(o){h+='<label class="opt"><input type="radio" name="self-'+kid(q.key)+'" value="'+o[0]+'" '+(ST.selfPts[q.key]===o[0]?'checked':'')+' onchange="ST.selfPts[\''+q.key+'\']='+o[0]+';showResults();"> <b>'+o[0]+' b.</b> – '+o[1]+'</label>';});
+      h+='</div>';
+    }else{
+      h+='<div class="res"><b>'+(r.earned>=r.max?'✅ Správně':(r.earned>0?'🟡 Částečně':'❌ Špatně'))+'</b> – '+fmt(r.earned)+' z '+r.max+' b.</div>';
+      h+='<div>Tvoje odpověď: <b>'+(esc(r.your)||'<i>nevyplněno</i>')+'</b></div>';
+      h+='<div>Správně: <b>'+r.correct+'</b></div>';
+      if(q.solution) h+='<details class="sol"><summary>Jak na to</summary>'+q.solution+'</details>';
+    }
+    fb.innerHTML=h;
+    rows+='<span class="chip '+cls+'">'+q.key+': '+(r.self&&!(q.key in ST.selfPts)?'?':fmt(r.earned))+'/'+r.max+'</span>';
+  });
+  ST.lastTotal=total;
+  var pct=Math.round(total/TEST.max*100);
+  document.getElementById('results').innerHTML='<h2>Výsledek: '+fmt(total)+' z '+TEST.max+' bodů ('+pct+' %)</h2>'+
+    (pend?'<p class="warn">U rýsovacích úloh si ještě přiděl body (dole u úlohy).</p>':'')+
+    '<div class="chips">'+rows+'</div><p class="small">Zelená = správně, žlutá = částečně, červená = špatně. U každé úlohy dole najdeš správné řešení a postup („Jak na to“).</p>'+
+    '<button onclick="location.reload()">Zkusit znovu od začátku</button>';
+  document.getElementById('results').style.display='block';
+  if(!ST.scrolled){ST.scrolled=true;window.scrollTo(0,0);}
+}
+function tick(){
+  var left=Math.max(0,Math.round((ST.endAt-Date.now())/1000));
+  var m=Math.floor(left/60),s=left%60;
+  var el=document.getElementById('clock');
+  el.textContent='⏱ '+m+':'+(s<10?'0':'')+s;
+  el.className=left<=600?'clock low':'clock';
+  if(left<=0) submit();
+}
+function start(){
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('main').style.display='block';
+  ST.endAt=Date.now()+TEST.minutes*60000; tick(); ST.timer=setInterval(tick,1000);
+  window.scrollTo(0,0);
+}
+function askSubmit(btn){
+  if(btn.dataset.sure){submit();return;}
+  btn.dataset.sure='1';btn.textContent='Opravdu odevzdat? Klikni znovu';
+  setTimeout(function(){btn.dataset.sure='';btn.textContent='Odevzdat test';},4000);
+}
+window.addEventListener('load',function(){
+  render();
+  try{var hist=JSON.parse(localStorage.getItem(TEST.storeKey)||'[]');
+    if(hist.length) document.getElementById('hist').innerHTML='<b>Tvoje předchozí pokusy:</b><br>'+hist.slice(-5).reverse().map(function(x){return x.d+' – <b>'+fmt(x.s)+' b.</b>';}).join('<br>');}catch(e){}
+});
+
+// ===== ČEŠTINA – data =====
+var TN={4:2,3:1}; // 4 položky ANO/NE: 4 správně = 2 b., 3 správně = 1 b.
+var TEST={
+  storeKey:'cvicny-test-cestina-1', minutes:70, max:50,
+  blocks:[
+  {key:'1',pts:1,type:'choice',ans:1,
+   prompt:'Ve které z následujících možností je věta zapsána <b>pravopisně správně</b>?',
+   opts:['Děti si hráli na písku u řeky.','Ze skříně vypadly staré sešity a knihy.','Psy štěkaly celou noc.','Na mích dotazech nikomu nezáleželo.'],
+   solution:'A) děti si hrál<b>y</b> (děti – rod ženský v množném čísle)<br>C) ps<b>i</b> štěkal<b>i</b> (pes – životný)<br>D) na m<b>ý</b>ch dotazech<br>B je správně: sešity (neživotné) a knihy → vypadl<b>y</b>.'},
+
+  {intro:'<span class="lab">Výchozí text 1 k úlohám 2–3</span><div class="txt"><p><i>(Kluk vypráví kamarádovi.)</i></p><p>Tak <u>sem</u> ti minulej tejden byl s <u>vosmi</u> <u>klukama</u> ze třídy na horách. Hned první den jsme vylezli na kopec, a to ti byla fakt dřina. Nahoře foukal <u>hroznej</u> vítr, ale ten výhled stál za to. Večer jsme hráli karty a smáli se do půlnoci. Vedoucí na nás pořád křičel, ať už konečně dem spát. Kdyby to šlo, jel bych tam znova hned zejtra.</p></div>'+
+   '<span class="lab" style="margin-top:10px">Výchozí text 2</span><b>Protetické v</b> – na začátku slova se před samohlásku <b>o</b> přidává souhláska <b>v</b>, např. okno → <i>vokno</i>, oběd → <i>voběd</i>.'},
+  {key:'2',pts:1,type:'choice',ans:1,
+   prompt:'Které z podtržených slov ve výchozím textu 1 je nespisovné právě proto, že obsahuje <b>protetické v</b> (podle výchozího textu 2)?',
+   opts:['sem','vosmi','klukama','hroznej'],
+   solution:'<b>vosmi</b> ← osmi (přidané v před o).<br>sem = jsem (vynechané js-), klukama = kluky (nespisovná koncovka), hroznej = hrozný (ý → ej).'},
+  {key:'3',pts:1,type:'choice',ans:1,
+   prompt:'Které z následujících tvrzení <b>odpovídá</b> výchozímu textu 1?',
+   opts:['Výlet se vypravěči nelíbil kvůli špatnému počasí.','Výstup na kopec byl náročný, ale vyplatil se.','Vedoucí byl na děti po celou dobu laskavý.','Vypravěč by na hory už nejel.'],
+   solution:'„byla fakt dřina“ + „ten výhled stál za to“ → <b>B</b>. Vedoucí křičel (ne C), chtěl by jet znova (ne D).'},
+
+  {key:'4',pts:1,type:'choice',ans:3,
+   prompt:'Ve které z následujících vět je slovo <b>ráno</b> <b>příslovcem</b>?',
+   opts:['Ráno bylo mlhavé a chladné.','Na sobotní ráno se těšil celý týden.','Každé ráno běhá kolem rybníka.','Zítra ráno odjíždíme k babičce.'],
+   solution:'V A, B, C je <i>ráno</i> podstatné jméno (lze před něj dát přívlastek: <i>sobotní, každé</i> ráno). V D odpovídá na otázku <b>kdy?</b> (zítra kdy? – ráno) → <b>příslovce</b>.'},
+
+  {intro:'<span class="lab">Úloha 5</span>Napište slovo, které splňuje všechny podmínky. Pište spisovně.'},
+  {key:'5.1',pts:1,type:'text',accept:['zápis','přepis','podpis','popis','výpis','opis','nápis','rozpis','odpis','zápis','dopis','předpis'],
+   prompt:'<b>Dvojslabičné podstatné jméno</b>, které je příbuzné se slovesem <b>psát</b>, skloňuje se podle vzoru <b>hrad</b> a <b>má předponu</b>.',
+   show:'např. podpis, popis, zápis, nápis, dopis…',
+   solution:'Např. pod-pis, po-pis, zá-pis, ná-pis, do-pis – dvě slabiky, vzor hrad, předpona.'},
+  {key:'5.2',pts:1,type:'text',accept:['vodnatý','vodový','vodácký'],
+   prompt:'<b>Trojslabičné přídavné jméno</b>, které je příbuzné se slovem <b>voda</b>, skloňuje se podle vzoru <b>mladý</b> a <b>nemá předponu</b>.',
+   show:'vodnatý / vodový / vodácký',
+   solution:'vod-na-tý, vo-do-vý (vodové barvy), vo-dác-ký. Pozor: <i>vodní</i> se skloňuje podle vzoru jarní a má jen dvě slabiky.'},
+
+  {key:'6',pts:3,type:'multi',perItem:1,
+   prompt:'Přiřaďte ke každému tvrzení (6.1–6.3) větu (A–E), na kterou tvrzení platí. Každá věta může být použita jen jednou.',
+   opts:['Most byl postaven za dva roky.','Kdybys přišel dřív, stihli bychom vlak.','Přines mi prosím tu knihu.','Dopis by byl odeslán včas.','Zítra budeme malovat plot.'],
+   items:[
+    {key:'6.1',text:'Věta obsahuje sloveso v <b>oznamovacím</b> způsobu a v <b>trpném</b> rodě.',ans:0},
+    {key:'6.2',text:'Věta obsahuje sloveso v <b>podmiňovacím</b> způsobu a v <b>činném</b> rodě.',ans:1},
+    {key:'6.3',text:'Věta obsahuje sloveso v <b>rozkazovacím</b> způsobu.',ans:2}],
+   solution:'6.1 <b>A</b> – byl postaven (oznamovací, trpný)<br>6.2 <b>B</b> – stihli bychom (podmiňovací, činný); D je podmiňovací, ale trpný<br>6.3 <b>C</b> – přines (rozkaz)'},
+
+  {intro:'<span class="lab">Výchozí text k úlohám 7–12</span><div class="txt">'+
+   '<p><span class="n">(1)</span>První předchůdce jízdního kola sestrojil v roce 1817 německý vynálezce Karl Drais. <span class="n">(2)</span>Jeho stroj neměl pedály, a tak se jezdec musel odrážet nohama od země. <span class="n">(3)</span>Přesto se drezína, jak se vynálezu začalo říkat, brzy stala módní zábavou bohatých mladíků. <span class="n">(4)</span>Kolem roku 1860 se objevily první stroje s pedály, které byly připevněné přímo k přednímu kolu. <span class="n">(5)</span><b>Jízda na nich byla velmi nepohodlná, a proto se jim přezdívalo kostitřasy.</b> <span class="n">(6)</span>***** <span class="n">(7)</span>Takzvaná vysoká kola sice umožňovala rychlou jízdu, pád z výšky téměř jednoho a půl metru však mohl skončit vážným zraněním.</p>'+
+   '<p><span class="n">(8)</span>Skutečný převrat přinesl až vynález řetězového převodu. <span class="n">(9)</span>Kolo s řetězem, kterému se díky stejně velkým kolům říkalo bezpečnostní, se začalo vyrábět v 80. letech 19. století. <span class="n">(10)</span>Krátce nato přibyly nafukovací pneumatiky, jež jízdu výrazně zpříjemnily. <span class="n">(11)</span>Kolo tak přestalo být pouhou hračkou a stalo se dopravním prostředkem i pro dělníky, kteří na něm jezdili do továren. <span class="n">(12)</span>V českých zemích mezitím vznikaly první cyklistické kluby a v roce 1895 začala firma Laurin &amp; Klement, pozdější výrobce automobilů, vyrábět vlastní kola Slavia.</p></div>'},
+  {key:'7',pts:2,type:'multi',scheme:TN,
+   prompt:'Rozhodněte o každém tvrzení, zda <b>odpovídá</b> výchozímu textu (ANO), či nikoli (NE).',
+   items:[
+    {key:'7.1',text:'Draisova drezína měla pedály připevněné k přednímu kolu.',ans:false},
+    {key:'7.2',text:'Pád z vysokého kola mohl jezdci způsobit vážné zranění.',ans:true},
+    {key:'7.3',text:'Nafukovací pneumatiky se objevily dříve než řetězový převod.',ans:false},
+    {key:'7.4',text:'Firma Laurin &amp; Klement vyráběla kola dříve, než začala vyrábět automobily.',ans:true}],
+   solution:'7.1 NE – drezína neměla pedály vůbec (věta 2).<br>7.2 ANO – věta 7.<br>7.3 NE – pneumatiky přibyly „krátce nato“, tedy až po řetězu (věta 10).<br>7.4 ANO – „pozdější výrobce automobilů“ (věta 12).'},
+  {key:'8.1',pts:1,type:'text',accept:['důsledkový','poměr důsledkový','důsledkový poměr'],contains:/důsledk/,
+   prompt:'Napište, jaký <b>významový poměr</b> je mezi větami hlavními v souvětí, které je ve výchozím textu napsáno <b>tučně</b>.',
+   show:'důsledkový',
+   solution:'„…byla nepohodlná, <b>a proto</b> se jim přezdívalo…“ – druhá věta je <b>důsledkem</b> první → poměr <b>důsledkový</b>.'},
+  {key:'8.2',pts:1,type:'num',ans:5,unit:'souvětí',show:'5',
+   prompt:'Napište číslem, kolik <b>souvětí</b> je v <b>prvním odstavci</b> výchozího textu (věty 1–7). Část označenou ***** nepočítejte.',
+   solution:'Souvětí = víc sloves v určitém tvaru. (1) jednoduchá; (2) neměl + musel ✓; (3) stala + začalo ✓; (4) objevily + byly připevněné ✓; (5) byla + přezdívalo ✓; (7) umožňovala + mohl ✓ → <b>5</b>.'},
+  {key:'9',pts:1,type:'choice',ans:0,
+   prompt:'Která z následujících vět nejlépe navazuje na předchozí text a patří na místo označené <b>*****</b>?',
+   opts:['Výrobci později začali zvětšovat přední kolo, aby se při jednom otočení pedálů ujela delší vzdálenost.','Pedály se proto přestaly používat a jezdci se opět odráželi nohama.','Tento problém brzy vyřešil řetězový převod.','Drezíny se proto vyráběly až do konce 19. století.'],
+   solution:'Věta 7 mluví o „vysokých kolech“ – musí jí předcházet zmínka o zvětšování předního kola → <b>A</b>. C nesedí, protože řetěz přišel „až“ později (věta 8).'},
+  {key:'10',pts:1,type:'choice',ans:0,
+   prompt:'Která z možností nejlépe vystihuje <b>téma</b> výchozího textu?',
+   opts:['vznik a vývoj jízdního kola','nebezpečí jízdy na kole','historie firmy Laurin &amp; Klement','život vynálezce Karla Draise'],
+   solution:'Celý text sleduje kolo od drezíny po bezpečnostní kolo → <b>A</b>. Ostatní jsou jen dílčí zmínky.'},
+  {key:'11',pts:1,type:'choice',ans:0,
+   prompt:'Která z následujících trojic slov má mezi sebou <b>stejný vztah</b> jako trojice <b>kolo – dopravní prostředek – tramvaj</b>?',
+   opts:['jabloň – strom – bříza','kniha – stránka – obálka','ovoce – hruška – švestka','vítr – bouřka – déšť'],
+   solution:'Kolo je druh dopravního prostředku, tramvaj je jiný druh téhož. Stejně: jabloň je druh stromu, bříza jiný druh stromu → <b>A</b>. (C má nadřazené slovo na začátku.)'},
+  {key:'12',pts:1,type:'choice',ans:0,
+   prompt:'Které z následujících tvrzení o slovech z výchozího textu je <b>pravdivé</b>?',
+   opts:['Slovo <i>kostitřas</i> je slovo složené.','Slovo <i>nafukovací</i> (věta 10) je podstatné jméno.','Slovo <i>převrat</i> (věta 8) je zde použito ve významu „převrácení vozidla“.','Slovo <i>jež</i> (věta 10) je spojka.'],
+   solution:'kostitřas = kost + třást → slovo <b>složené (A)</b>. Nafukovací = přídavné jméno; převrat = zásadní změna; jež = vztažné zájmeno.'},
+
+  {key:'13',pts:2,type:'multi',scheme:TN,
+   prompt:'Rozhodněte o každé větě, zda je v ní <b>čárka</b> (příp. čárky) zapsána <b>správně</b> (ANO), či nikoli (NE).',
+   items:[
+    {key:'13.1',text:'Myslím, že zítra bude pršet.',ans:true},
+    {key:'13.2',text:'Petr, i Jana přišli pozdě.',ans:false},
+    {key:'13.3',text:'Kniha, kterou jsem si půjčil včera se mi moc líbí.',ans:false},
+    {key:'13.4',text:'Přijď, až budeš mít čas, a vezmi s sebou bratra.',ans:true}],
+   solution:'13.2 NE – před slučovacím „i“ v několikanásobném podmětu čárka není.<br>13.3 NE – vložená vedlejší věta se odděluje z obou stran: „…půjčil včera<b>,</b> se mi…“<br>13.4 ANO – vedlejší věta „až budeš mít čas“ je vložená, proto čárka i před „a“.'},
+
+  {key:'14',pts:3,type:'order',perPos:0.5,ans:[1,3,2,5,4,0],
+   prompt:'Seřaďte jednotlivé části textu (A–F) tak, aby na sebe navazovaly. Ke každému pořadí vyberte písmeno. <span class="small">(každé správné místo = 0,5 b.)</span>',
+   parts:['Nakonec jsme ho pojmenovali Bobík a dodnes spí na mé posteli.','Loni v zimě jsme se se sestrou vraceli ze školy kolem starého nádraží.','Když jsme se přiblížili, uviděli jsme v krabici malé promrzlé štěně.','Najednou jsme za lavičkou zaslechli tiché kňučení.','Doma jsme ho zabalili do deky a maminka mu ohřála mléko.','Opatrně jsme krabici zvedli a spěchali s ní domů.'],
+   solution:'<b>B – D – C – F – E – A</b>: cesta ze školy → kňučení → štěně v krabici → nesou ho domů → doma ho zahřejí → pojmenují ho.'},
+
+  {intro:'<span class="lab">Úloha 15</span>Vypište z každé věty její <b>základní skladební dvojici</b> (podmět a přísudek). Pište slova tak, jak jsou ve větě.'},
+  {key:'15.1',pts:1,type:'words',accept:['růže kvetly'],
+   prompt:'Na zahradě u souseda kvetly nejkrásnější růže z celé vesnice.',
+   show:'růže kvetly',
+   solution:'Kdo, co kvetlo? – <b>růže</b> (podmět); co dělaly? – <b>kvetly</b> (přísudek). Pozor, podmět stojí až za přísudkem.'},
+  {key:'15.2',pts:1,type:'words',accept:['zpráva se rozšířila'],
+   prompt:'Mezi diváky se rychle rozšířila zpráva o vítězství našeho týmu.',
+   show:'zpráva se rozšířila',
+   solution:'Podmět <b>zpráva</b>, přísudek <b>se rozšířila</b> – zvratné „se“ patří k přísudku!'},
+
+  {intro:'<span class="lab">Výchozí text k úloze 16</span><div class="txt"><p><b>Podzimní běh parkem</b><br>Sportovní klub Jiskra zve všechny příznivce pohybu na Podzimní běh parkem. Sraz je v sobotu 10. října v 9:00 u hlavní brány. Celé startovné 100 Kč věnujeme útulku pro opuštěná zvířata. Děti do 10 let běží zdarma. Přijďte pomoci!</p></div>'},
+  {key:'16',pts:1,type:'choice',ans:1,
+   prompt:'Která z možností nejlépe vystihuje <b>účel</b> výchozího textu?',
+   opts:['Text informuje o výsledcích běžeckého závodu.','Text zve na sportovní akci a vybízí k podpoře dobré věci.','Text radí, jak se připravit na běh.','Text kritizuje stav útulku pro zvířata.'],
+   solution:'Pozvánka („zve“, „Přijďte pomoci!“) a výtěžek pro útulek → <b>B</b>.'},
+  {key:'17',pts:1,type:'choice',ans:1,
+   prompt:'Která z možností správně doplňuje větu?<div class="math">Před ________ domem parkovalo několik aut.</div>',
+   opts:['našim','naším','našem','naši'],
+   solution:'před kým, čím? (7. pád) → před <b>naším</b> domem (dlouhé í jako „mým“).'},
+
+  {intro:'<span class="lab">Výchozí text k úloze 18</span><div class="txt"><p>Minulý víkend jsme s rodiči navštívili Kutnou Horu. Nejprve jsme si prohlédli chrám svaté Barbory, jehož věže se tičí vysoko nad městem. Průvodce nám vyprávěl o havířích, kteří tu před staletími dobívali stříbro. Pak jsme sestoupili do starého dolu. Chodby byly úzké a vlhké a na stěnách se třpitili kapky vody. Bratr se trochu bál, ale nakonec ho prohlítka nadchla. Domů jsme se vraceli unavení, ale plní zážitků.</p></div>'},
+  {key:'18',pts:4,type:'fixes',n:4,accept:['tyčí','dobývali','třpytily','prohlídka'],
+   prompt:'Ve výchozím textu jsou <b>čtyři slova</b> napsaná s pravopisnou chybou. Napište je <b>správně</b> (každé do jednoho políčka).',
+   solution:'tičí → <b>tyčí</b> (tyč) · dobívali → <b>dobývali</b> (dobývat – příbuzné se slovem být) · třpitili → <b>třpytily</b> (třpytit + kapky → -ly) · prohlítka → <b>prohlídka</b> (prohlédnout → d).'},
+
+  {intro:'<span class="lab">Výchozí text k úlohám 19–24</span><div class="txt">'+
+   '<p>Ondra stál před vraty staré hájovny a váhal. Děda mu vždycky říkal, že sem chodit nemá, protože dům je prázdný už přes dvacet let a střecha se může každou chvíli propadnout. Jenže dnes ráno tu zahlédl světlo. Zhluboka se nadechl a vrata zatlačil. Ozvalo se dlouhé zaskřípění, jako by dům naříkal, že ho někdo budí ze spánku.</p>'+
+   '<p>Uvnitř to vonělo prachem a suchým dřevem. Na stole u okna ležela otevřená kniha a vedle ní stála svíčka, která ještě nedávno hořela – vosk byl na okrajích pořád měkký. Ondra se k ní opatrně naklonil. Stránky byly popsané drobným písmem a na jedné z nich poznal svoje jméno.</p>'+
+   '<p>„Konečně jsi přišel,“ ozvalo se za ním. Ondra se prudce otočil. Ve dveřích stála drobná stará paní v zeleném kabátě a usmívala se. „Neboj se. Znala jsem tvého dědu, <u>když byl ještě menší než ty</u>. Mám pro tebe něco, co mu patřilo.“</p></div>'},
+  {key:'19',pts:2,type:'multi',scheme:TN,
+   prompt:'Rozhodněte o každém tvrzení, zda <b>odpovídá</b> výchozímu textu (ANO), či nikoli (NE).',
+   items:[
+    {key:'19.1',text:'Podle dědy byla hájovna už dlouho neobydlená.',ans:true},
+    {key:'19.2',text:'Ondra šel do hájovny, protože ho tam poslal děda.',ans:false},
+    {key:'19.3',text:'Když Ondra vešel, svíčka na stole ještě hořela.',ans:false},
+    {key:'19.4',text:'Stará paní znala Ondrova dědu z doby, kdy byl dítětem.',ans:true}],
+   solution:'19.1 ANO – „dům je prázdný už přes dvacet let“.<br>19.2 NE – děda mu tam chodit zakazoval.<br>19.3 NE – svíčka „ještě nedávno hořela“, tedy už nehořela.<br>19.4 ANO – „když byl ještě menší než ty“.'},
+  {intro:'<span class="lab">Úloha 20</span>Napište <b>spisovný tvar</b> slova v závorce, který správně doplní větu.'},
+  {key:'20.1',pts:1,type:'text',accept:['dětmi'],
+   prompt:'Na výlet jsme vyrazili se všemi ________ (dítě) ze sousedství.',show:'dětmi',
+   solution:'s kým? (7. pád množného čísla) → se všemi <b>dětmi</b>.'},
+  {key:'20.2',pts:1,type:'text',accept:['nejdelší'],
+   prompt:'To byla ________ (dlouhý – 3. stupeň) cesta, jakou jsme kdy podnikli.',show:'nejdelší',
+   solution:'dlouhý – delší – <b>nejdelší</b>.'},
+  {key:'21',pts:1,type:'choice',ans:2,
+   prompt:'Které z následujících tvrzení <b>odpovídá</b> výchozímu textu?',
+   opts:['Vrata se otevřela úplně potichu.','Na stole ležela zavřená kniha.','V hájovně to vonělo prachem a suchým dřevem.','Stará paní čekala na Ondru u okna.'],
+   solution:'<b>C</b> – doslova v textu. Vrata zaskřípěla, kniha byla otevřená, paní stála ve dveřích.'},
+  {key:'22',pts:1,type:'choice',ans:0,
+   prompt:'Ve které z možností tvoří slova dvojici s <b>opačným významem</b> (antonyma)?',
+   opts:['prázdný – plný','drobný – malý','naříkat – stěžovat si','prudce – rychle'],
+   solution:'prázdný × plný → <b>A</b>. Ostatní dvojice mají podobný význam (synonyma).'},
+  {key:'23',pts:1,type:'choice',ans:0,
+   prompt:'Která z možností nejlépe <b>zachovává význam</b> podtržené části textu (<i>když byl ještě menší než ty</i>)?',
+   opts:['v době jeho dětství','protože byl menší než ty','přestože byl menší než ty','aby byl menší než ty'],
+   solution:'„když byl…“ vyjadřuje <b>čas</b> → v době jeho dětství (<b>A</b>). B je příčina, C přípustka, D účel.'},
+  {key:'24',pts:1,type:'choice',ans:3,
+   prompt:'Ve které z následujících vět je <b>pravopisná chyba</b>?',
+   opts:['Vosk byl na okrajích pořád měkký.','Stránky byly popsané drobným písmem.','Dveře se za ním zabouchly.','Vrata se se skřípěním otevřely.'],
+   solution:'vrata = rod střední v množném čísle → vrata se otevřel<b>a</b> → chyba v <b>D</b>.'},
+
+  {key:'25',pts:3,type:'fixes',n:3,accept:['poodejít','převychovat','popřemýšlet'],
+   prompt:'Vypište ze seznamu <b>tři slova</b>, která obsahují <b>dvě předpony</b>.<div class="optlist">přepsat · poodejít · rozvázat · převychovat · zakřičet · odnést · popřemýšlet · podepsat · vyprávět</div>',
+   solution:'<b>po-od-</b>ejít, <b>pře-vy-</b>chovat, <b>po-pře-</b>mýšlet. Ostatní mají jen jednu předponu (pře-psat, roz-vázat, za-křičet, od-nést, pod(e)-psat, vy-právět).'},
+
+  {intro:'<span class="lab">Výchozí text k úlohám 26–29</span><div class="txt">'+
+   '<p>Brambory dnes patří k nejběžnějším potravinám, do Evropy se však dostaly až v 16. století. Jejich pravlastí jsou jihoamerické Andy, kde je místní obyvatelé pěstovali už před několika tisíci lety. Španělští mořeplavci přivezli hlízy do Evropy jako zajímavost a zpočátku o ně nikdo nestál. Lidé se jich báli, protože listy a plody brambor jsou jedovaté. Někde se brambory dokonce pěstovaly jen jako okrasné rostliny pro své pěkné květy.</p>'+
+   '<p>Situace se změnila v 18. století. Pruský král Fridrich II. pochopil, že brambory mohou ochránit obyvatelstvo před hladem, a nařídil jejich pěstování. Podle známé historky dal pole s bramborami hlídat vojáky. Sedláci usoudili, že co se tak pečlivě střeží, musí mít velkou cenu, a začali brambory potají krást a sázet na svých polích.</p>'+
+   '<p>Do Čech se brambory rozšířily hlavně po velkém hladomoru v 70. letech 18. století. ________ se brambory rozšířily po celé zemi, hladomory přestaly být tak časté. Brzy se brambory staly základem jídelníčku chudých rodin, a proto se jim začalo říkat <i>druhý chléb</i>.</p></div>'},
+  {key:'26',pts:2,type:'multi',scheme:TN,
+   prompt:'Rozhodněte o každém tvrzení, zda <b>odpovídá</b> výchozímu textu (ANO), či nikoli (NE).',
+   items:[
+    {key:'26.1',text:'Brambory pocházejí z Jižní Ameriky.',ans:true},
+    {key:'26.2',text:'Lidé se báli brambor, protože jejich hlízy jsou jedovaté.',ans:false},
+    {key:'26.3',text:'Sedláci začali brambory pěstovat, protože je za to král odměňoval.',ans:false},
+    {key:'26.4',text:'V některých částech Evropy se brambory nejprve pěstovaly kvůli květům.',ans:true}],
+   solution:'26.1 ANO – Andy jsou v Jižní Americe.<br>26.2 NE – jedovaté jsou listy a plody, ne hlízy.<br>26.3 NE – o odměně text nic neříká; brambory kradli.<br>26.4 ANO – „jako okrasné rostliny pro své pěkné květy“.'},
+  {key:'27',pts:1,type:'choice',ans:1,
+   prompt:'Který výraz patří na vynechané místo ve 3. odstavci, aby souvětí obsahovalo <b>vedlejší větu příslovečnou časovou</b>?',
+   opts:['Protože','Jakmile','Aby','Ačkoli'],
+   solution:'Časová věta odpovídá na otázku <b>kdy?</b> → <b>Jakmile</b>. Protože = příčina, aby = účel, ačkoli = přípustka.'},
+  {key:'28',pts:1,type:'choice',ans:2,
+   prompt:'Které z následujících tvrzení o výchozím textu je <b>pravdivé</b>?',
+   opts:['Autor v textu používá přímou řeč.','Text je napsán v první osobě.','Příběh o hlídaných polích autor uvádí jako historku, ne jako ověřený fakt.','Text obsahuje návod, jak pěstovat brambory.'],
+   solution:'„Podle známé historky…“ → autor nepodává příběh jako jistý fakt → <b>C</b>.'},
+  {key:'29',pts:1,type:'choice',ans:2,
+   prompt:'Která z možností správně doplňuje větu a správně vysvětluje význam ustáleného spojení?<div class="math">Lidé nad bramborami zpočátku ________, ale později si na ně zvykli.</div>',
+   opts:['brali je za bernou minci (= věřili jim)','měli je v malíčku (= dobře je znali)','ohrnovali nos (= opovrhovali jimi)','házeli flintu do žita (= vzdávali se)'],
+   solution:'<b>ohrnovat nos nad něčím</b> = dávat najevo, že se nám to nelíbí, opovrhovat → <b>C</b>. Jen C dává ve větě smysl.'},
+
+  {key:'30',pts:4,type:'multi',perItem:1,
+   prompt:'Přiřaďte ke každému popisu (30.1–30.4) větu (A–F), ve které se daný prostředek vyskytuje.',
+   opts:['Vítr si pohrával s listím a zpíval v komíně.','Ten batoh je těžký jako pytel cementu.','Říkal jsem ti to už snad tisíckrát!','Copak se dá v takovém počasí vůbec jít ven?','Odpoledne jsme šli s babičkou do města.','Venku pršelo a my jsme seděli doma.'],
+   items:[
+    {key:'30.1',text:'<b>přirovnání</b> – dvě věci srovnáváme pomocí slova <i>jako</i>',ans:1},
+    {key:'30.2',text:'<b>personifikace</b> – neživá věc dostane lidské vlastnosti nebo činnosti',ans:0},
+    {key:'30.3',text:'<b>nadsázka</b> – záměrné zveličení',ans:2},
+    {key:'30.4',text:'<b>řečnická otázka</b> – otázka, na kterou nečekáme odpověď',ans:3}],
+   solution:'30.1 <b>B</b> (těžký jako pytel) · 30.2 <b>A</b> (vítr si hrál a zpíval) · 30.3 <b>C</b> (tisíckrát) · 30.4 <b>D</b>. Věty E a F žádný prostředek nemají.'}
+  ]
+};
+
+</script>
+</body>
+</html>

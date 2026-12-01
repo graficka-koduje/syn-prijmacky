@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika – cvičný test k přijímačkám</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d9dee8;--bg:#f5f7fb;--acc:#2f5bd3;--good:#1f9d55;--part:#d99a00;--bad:#d64545;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:.2em 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.big{font-size:20px}
+button{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+.clock{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--bad)}
+.intro{background:#eef2fb;border-left:5px solid var(--acc);border-radius:10px;padding:14px 18px;margin:22px 0 8px}
+.intro .lab{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--acc);text-transform:uppercase;display:block;margin-bottom:4px}
+.q{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.q.good{border-color:var(--good)} .q.part{border-color:var(--part)} .q.bad{border-color:var(--bad)} .q.self{border-color:var(--acc)}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.qn{background:var(--ink);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700}
+.pts{font-size:14px;color:var(--muted)}
+.ans{margin-top:10px}
+.inp{font:inherit;font-size:20px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;width:170px}
+.inp.wide{width:320px;max-width:100%}
+.inp:focus,.sel:focus{outline:none;border-color:var(--acc)}
+.unit{color:var(--muted)}
+.sel{font:inherit;font-size:18px;padding:4px 8px;border:2px solid var(--line);border-radius:8px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{display:block;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6ff}
+.optlist{margin:8px 0;padding:8px 12px;background:#fafbfd;border-radius:8px}
+table.tf{width:100%;border-collapse:collapse;margin-top:8px}
+table.tf td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:middle}
+.ik{font-weight:700;width:46px}.ic{white-space:nowrap;width:150px;text-align:right}
+.yn{margin-left:6px;cursor:pointer}
+.pos{display:inline-block;margin:4px 10px 4px 0}
+.tip{font-size:15px;color:var(--muted);margin-top:6px}
+.fb{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:16px}
+.sol{margin-top:6px;background:#fafbfd;border-radius:8px;padding:8px 12px}
+.sol summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.selfsc .opt{margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.math{font-size:21px;margin:6px 0}
+#results{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border-radius:20px;padding:2px 10px;font-size:14px;font-weight:600;color:#fff}
+.chip.good{background:var(--good)}.chip.part{background:var(--part)}.chip.bad{background:var(--bad)}.chip.self{background:var(--acc)}
+.small{font-size:14px;color:var(--muted)}
+.warn{color:var(--bad);font-weight:600}
+.txt p{margin:.4em 0}
+.n{font-size:12px;color:var(--muted);vertical-align:super;margin-right:2px}
+u{text-decoration-thickness:2px}
+svg{max-width:100%;height:auto}
+.fig{text-align:center;margin:8px 0}
+ul.rules{padding-left:22px}
+</style>
+</head>
+<body>
+<div id="startScreen" class="wrap">
+  <div class="card">
+    <h1>Matematika – cvičný test k přijímačkám</h1>
+    <p class="big"><b>16 úloh · 85 minut · max. 50 bodů</b></p>
+<ul class="rules"><li>Stejné typy úloh jako u jednotné přijímací zkoušky CERMAT – jen jiná čísla.</li>
+<li>Povoleno: <b>tužka, papír, pravítko, kružítko</b>. <b>Ne kalkulačka.</b></li>
+<li>Počítej a rýsuj na <b>papír</b>. Sem zapisuj jen <b>výsledky</b>.</li>
+<li>Zlomek piš takto: <b>-1/3</b>. Desetinné číslo: <b>6,5</b>. Mocninu: <b>x^2</b>.</li>
+<li>Úlohy 9 a 10 rýsuješ – body si dáš sám podle kontroly.</li>
+<li>Po spuštění běží čas. Na konci uvidíš body a postup řešení.</li></ul>
+    <p><button onclick="start()">Spustit test a časomíru</button></p>
+    <p id="hist" class="small"></p>
+  </div>
+</div>
+<div id="main" style="display:none">
+  <div class="bar"><b>Matematika</b><span id="clock" class="clock"></span></div>
+  <div class="wrap">
+    <div id="results" class="card"></div>
+    <div id="test"></div>
+    <div id="submitBox" class="card" style="text-align:center"><button onclick="askSubmit(this)">Odevzdat test</button><p class="small">Až uplyne čas, test se odevzdá sám.</p></div>
+  </div>
+</div>
+<script>
+// ===== Engine for cvičný test =====
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function kid(k){return String(k).replace(/\./g,'_');}
+var LET='ABCDEF';
+var ST={submitted:false,endAt:0,timer:null,selfPts:{}};
+
+function normText(s){return (s||'').toLowerCase().replace(/[„“"'.,!?;:()]/g,' ').replace(/\s+/g,' ').trim();}
+function parseNum(s){
+  s=(s||'').replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.').replace(/^[a-zA-Zφωα]+=/,'');
+  s=s.replace(/[^0-9.\/\-+]+$/,'').replace(/\.+$/,'');
+  if(s==='') return NaN;
+  var m=s.match(/^([-+]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if(m) return parseFloat(m[1])/parseFloat(m[2]);
+  if(!/^[-+]?\d+(\.\d+)?$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function makeExpr(src){
+  var s=(src||'').replace(/\s+/g,'').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[·×⋅]/g,'*').replace(/:/g,'/').replace(/−/g,'-').replace(/,/g,'.');
+  var i=0;
+  function primary(){
+    var c=s[i];
+    if(c==='('){i++;var e=expr();if(s[i]!==')')throw 'p';i++;return e;}
+    if(c&&/\d/.test(c)){var m=s.slice(i).match(/^\d+(\.\d+)?/);i+=m[0].length;var v=parseFloat(m[0]);return function(){return v;};}
+    if(c&&/[a-z]/i.test(c)){i++;var n=c.toLowerCase();return function(env){if(!(n in env))throw 'v';return env[n];};}
+    throw 'x';
+  }
+  function power(){var b=primary();if(s[i]==='^'){i++;var e=unary();return function(env){return Math.pow(b(env),e(env));};}return b;}
+  function unary(){if(s[i]==='-'){i++;var u=unary();return function(env){return -u(env);};}if(s[i]==='+'){i++;return unary();}return power();}
+  function term(){
+    var f=unary();
+    while(i<s.length){
+      var c=s[i];
+      if(c==='*'||c==='/'){i++;var g=unary();f=(function(a,g,c){return c==='*'?function(env){return a(env)*g(env);}:function(env){return a(env)/g(env);};})(f,g,c);}
+      else if(c==='('||/[a-z0-9]/i.test(c)){var g2=power();f=(function(a,g){return function(env){return a(env)*g(env);};})(f,g2);}
+      else break;
+    }
+    return f;
+  }
+  function expr(){
+    var f=term();
+    while(s[i]==='+'||s[i]==='-'){var c=s[i++];var g=term();f=(function(a,g,c){return c==='+'?function(env){return a(env)+g(env);}:function(env){return a(env)-g(env);};})(f,g,c);}
+    return f;
+  }
+  var e=expr(); if(i!==s.length) throw 'end'; return e;
+}
+function equiv(a,b,vars){
+  try{
+    var fa=makeExpr(a), fb=makeExpr(b);
+    var pts=[1.37,-2.71,0.53,3.19,-0.77];
+    for(var k=0;k<pts.length;k++){
+      var env={};vars.forEach(function(v,j){env[v]=pts[(k+j)%pts.length]+j*0.31;});
+      var x=fa(env),y=fb(env);
+      if(!isFinite(x)||Math.abs(x-y)>1e-7*Math.max(1,Math.abs(y))) return false;
+    }
+    return true;
+  }catch(e){return false;}
+}
+function timeNorm(s){var m=(s||'').match(/(\d{1,2})\D+(\d{2})/);return m?(parseInt(m[1],10)+':'+m[2]):'';}
+
+// ---------- render ----------
+function head(q){return '<div class="qh"><span class="qn">'+q.key+'</span><span class="pts">max. '+q.pts+' '+(q.pts===1?'bod':(q.pts<5?'body':'bodů'))+'</span></div>';}
+function inputBox(id,unit,wide){return '<input class="inp'+(wide?' wide':'')+'" id="'+id+'" autocomplete="off" spellcheck="false"> <span class="unit">'+(unit||'')+'</span>';}
+function radios(name,opts){var h='<div class="opts">';opts.forEach(function(o,j){h+='<label class="opt"><input type="radio" name="'+name+'" value="'+j+'"><b>'+LET[j]+')</b> '+o+'</label>';});return h+'</div>';}
+function letterSelect(id,n){var h='<select class="sel" id="'+id+'"><option value="">–</option>';for(var j=0;j<n;j++)h+='<option value="'+j+'">'+LET[j]+'</option>';return h+'</select>';}
+
+function renderQ(q){
+  var id='in-'+kid(q.key);
+  var h='<div class="q" id="q-'+kid(q.key)+'">'+head(q)+'<div class="p">'+q.prompt+'</div>';
+  if(q.postup) h+='<div class="tip">✏️ Postup piš na papír. Sem napiš jen výsledek.</div>';
+  switch(q.type){
+    case 'num': case 'time': case 'expr': case 'text': case 'words':
+      h+='<div class="ans">'+(q.pre||'')+inputBox(id,q.unit,q.wide)+'</div>';break;
+    case 'pair':
+      h+='<div class="ans">'+q.vars.map(function(v,j){return v+' = '+inputBox(id+'_'+j,'',false);}).join(' &nbsp; ')+'</div>';break;
+    case 'choice': h+=radios(id,q.opts);break;
+    case 'multi':
+      if(q.opts) h+='<div class="optlist">'+q.opts.map(function(o,j){return '<div><b>'+LET[j]+')</b> '+o+'</div>';}).join('')+'</div>';
+      h+='<table class="tf">';
+      q.items.forEach(function(it,j){
+        var iid=id+'_'+j;
+        h+='<tr><td class="ik">'+it.key+'</td><td>'+it.text+'</td><td class="ic">';
+        if(q.opts) h+=letterSelect(iid,q.opts.length);
+        else h+='<label class="yn"><input type="radio" name="'+iid+'" value="1"> ANO</label> <label class="yn"><input type="radio" name="'+iid+'" value="0"> NE</label>';
+        h+='</td></tr>';
+      });
+      h+='</table>';break;
+    case 'order':
+      h+='<div class="optlist">'+q.parts.map(function(o,j){return '<div><b>'+LET[j]+')</b> '+o+'</div>';}).join('')+'</div><div class="ans">';
+      for(var j=0;j<q.parts.length;j++) h+='<span class="pos">'+(j+1)+'. '+letterSelect(id+'_'+j,q.parts.length)+'</span> ';
+      h+='</div>';break;
+    case 'fixes':
+      h+='<div class="ans">';for(var k=0;k<q.n;k++) h+=inputBox(id+'_'+k,'',false)+' ';h+='</div>';break;
+    case 'self':
+      h+='<div class="tip">📐 Rýsuj na papír. Body si přidělíš sám po odevzdání podle kontroly.</div>';break;
+  }
+  return h+'</div>';
+}
+function render(){
+  var h='';
+  TEST.blocks.forEach(function(b){ if(b.intro) h+='<div class="intro">'+b.intro+'</div>'; else h+=renderQ(b); });
+  document.getElementById('test').innerHTML=h;
+}
+function val(id){var e=document.getElementById(id);return e?e.value:'';}
+function radioVal(name){var e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:'';}
+
+// ---------- scoring ----------
+function scoreQ(q){
+  var id='in-'+kid(q.key), r={max:q.pts,earned:0,your:'',correct:q.show||''};
+  switch(q.type){
+    case 'num': r.your=val(id); var v=parseNum(r.your); var red=true; var fm=(r.your||'').replace(/\s/g,'').match(/(\d+)\/(\d+)/);
+      if(fm){var ga=+fm[1],gb=+fm[2];while(gb){var tt=gb;gb=ga%gb;ga=tt;} if(ga>1) red=false;}
+      if(!isNaN(v)&&Math.abs(v-q.ans)<1e-6&&red) r.earned=q.pts; break;
+    case 'time': r.your=val(id); if(timeNorm(r.your)===q.ans) r.earned=q.pts; break;
+    case 'expr': r.your=val(id); var y=r.your;
+      if(equiv(y,q.ans,q.vars)&&(!q.factor||/\)\s*[*·]?\s*\(/.test(y))&&(!q.noParen||y.indexOf('(')<0)) r.earned=q.pts; break;
+    case 'text': r.your=val(id); var t=normText(r.your);
+      if(q.accept.some(function(a){return normText(a)===t;})||(q.contains&&q.contains.test(t))) r.earned=q.pts; break;
+    case 'words': r.your=val(id); var w=normText(r.your).split(' ').sort().join(' ');
+      if(q.accept.some(function(a){return normText(a).split(' ').sort().join(' ')===w;})) r.earned=q.pts; break;
+    case 'pair': var ok=0,ys=[];q.vars.forEach(function(v,j){var s=val(id+'_'+j);ys.push(v+' = '+(s||'–'));var n=parseNum(s);if(!isNaN(n)&&Math.abs(n-q.ans[j])<1e-6)ok++;});
+      r.your=ys.join(', '); r.earned= ok===q.vars.length?q.pts:(ok>0?1:0); break;
+    case 'choice': var c=radioVal(id); r.your=c===''?'':LET[+c]; r.correct=LET[q.ans]+') '+q.opts[q.ans]; if(c!==''&&+c===q.ans) r.earned=q.pts; break;
+    case 'multi': var n=0,ys2=[],cs=[];
+      q.items.forEach(function(it,j){var iid=id+'_'+j;var a=q.opts?val(iid):radioVal(iid);
+        var lab=a===''?'–':(q.opts?LET[+a]:(a==='1'?'ANO':'NE'));
+        var cor=q.opts?LET[it.ans]:(it.ans?'ANO':'NE');
+        ys2.push(it.key+': '+lab);cs.push(it.key+': '+cor);
+        if(a!==''&&(q.opts?+a===it.ans:(a==='1')===it.ans))n++;});
+      r.your=ys2.join(', ');r.correct=cs.join(', ');
+      r.earned=q.perItem?n*q.perItem:(q.scheme[n]||0);break;
+    case 'order': var n2=0,ys3=[];
+      for(var j=0;j<q.parts.length;j++){var a2=val(id+'_'+j);ys3.push(a2===''?'–':LET[+a2]);if(a2!==''&&+a2===q.ans[j])n2++;}
+      r.your=ys3.join(' – ');r.correct=q.ans.map(function(x){return LET[x];}).join(' – ');r.earned=n2*q.perPos;break;
+    case 'fixes': var used={},n3=0,ys4=[];
+      for(var k=0;k<q.n;k++){var s2=val(id+'_'+k);ys4.push(s2||'–');var t2=normText(s2);
+        if(q.accept.indexOf(t2)>=0&&!used[t2]){used[t2]=1;n3++;}}
+      r.your=ys4.join(', ');r.correct=q.accept.join(', ');r.earned=n3;break;
+    case 'self': r.self=true; r.earned=ST.selfPts[q.key]||0; break;
+  }
+  return r;
+}
+function fmt(x){return String(Math.round(x*10)/10).replace('.',',');}
+
+function submit(){
+  if(ST.submitted) return;
+  ST.submitted=true; clearInterval(ST.timer);
+  document.querySelectorAll('#test input, #test select').forEach(function(e){e.disabled=true;});
+  document.getElementById('submitBox').style.display='none';
+  showResults();
+  try{var hist=JSON.parse(localStorage.getItem(TEST.storeKey)||'[]');hist.push({d:new Date().toLocaleString('cs-CZ'),s:ST.lastTotal});localStorage.setItem(TEST.storeKey,JSON.stringify(hist.slice(-20)));}catch(e){}
+}
+function showResults(){
+  var total=0, rows='', pend=false;
+  TEST.blocks.forEach(function(q){
+    if(q.intro) return;
+    var r=scoreQ(q); total+=r.earned;
+    var box=document.getElementById('q-'+kid(q.key));
+    var cls=r.self?'self':(r.earned>=r.max?'good':(r.earned>0?'part':'bad'));
+    box.classList.remove('good','part','bad','self'); box.classList.add(cls);
+    var fb=box.querySelector('.fb'); if(!fb){fb=document.createElement('div');fb.className='fb';box.appendChild(fb);}
+    var h='';
+    if(r.self){
+      pend=pend||!(q.key in ST.selfPts);
+      h+='<div class="sol">'+q.solution+'</div><div class="selfsc"><b>Kolik bodů si dáš?</b> ';
+      q.selfOpts.forEach(function(o){h+='<label class="opt"><input type="radio" name="self-'+kid(q.key)+'" value="'+o[0]+'" '+(ST.selfPts[q.key]===o[0]?'checked':'')+' onchange="ST.selfPts[\''+q.key+'\']='+o[0]+';showResults();"> <b>'+o[0]+' b.</b> – '+o[1]+'</label>';});
+      h+='</div>';
+    }else{
+      h+='<div class="res"><b>'+(r.earned>=r.max?'✅ Správně':(r.earned>0?'🟡 Částečně':'❌ Špatně'))+'</b> – '+fmt(r.earned)+' z '+r.max+' b.</div>';
+      h+='<div>Tvoje odpověď: <b>'+(esc(r.your)||'<i>nevyplněno</i>')+'</b></div>';
+      h+='<div>Správně: <b>'+r.correct+'</b></div>';
+      if(q.solution) h+='<details class="sol"><summary>Jak na to</summary>'+q.solution+'</details>';
+    }
+    fb.innerHTML=h;
+    rows+='<span class="chip '+cls+'">'+q.key+': '+(r.self&&!(q.key in ST.selfPts)?'?':fmt(r.earned))+'/'+r.max+'</span>';
+  });
+  ST.lastTotal=total;
+  var pct=Math.round(total/TEST.max*100);
+  document.getElementById('results').innerHTML='<h2>Výsledek: '+fmt(total)+' z '+TEST.max+' bodů ('+pct+' %)</h2>'+
+    (pend?'<p class="warn">U rýsovacích úloh si ještě přiděl body (dole u úlohy).</p>':'')+
+    '<div class="chips">'+rows+'</div><p class="small">Zelená = správně, žlutá = částečně, červená = špatně. U každé úlohy dole najdeš správné řešení a postup („Jak na to“).</p>'+
+    '<button onclick="location.reload()">Zkusit znovu od začátku</button>';
+  document.getElementById('results').style.display='block';
+  if(!ST.scrolled){ST.scrolled=true;window.scrollTo(0,0);}
+}
+function tick(){
+  var left=Math.max(0,Math.round((ST.endAt-Date.now())/1000));
+  var m=Math.floor(left/60),s=left%60;
+  var el=document.getElementById('clock');
+  el.textContent='⏱ '+m+':'+(s<10?'0':'')+s;
+  el.className=left<=600?'clock low':'clock';
+  if(left<=0) submit();
+}
+function start(){
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('main').style.display='block';
+  ST.endAt=Date.now()+TEST.minutes*60000; tick(); ST.timer=setInterval(tick,1000);
+  window.scrollTo(0,0);
+}
+function askSubmit(btn){
+  if(btn.dataset.sure){submit();return;}
+  btn.dataset.sure='1';btn.textContent='Opravdu odevzdat? Klikni znovu';
+  setTimeout(function(){btn.dataset.sure='';btn.textContent='Odevzdat test';},4000);
+}
+window.addEventListener('load',function(){
+  render();
+  try{var hist=JSON.parse(localStorage.getItem(TEST.storeKey)||'[]');
+    if(hist.length) document.getElementById('hist').innerHTML='<b>Tvoje předchozí pokusy:</b><br>'+hist.slice(-5).reverse().map(function(x){return x.d+' – <b>'+fmt(x.s)+' b.</b>';}).join('<br>');}catch(e){}
+});
+
+// ===== MATEMATIKA – data =====
+function gridFig(){
+  var s='<svg viewBox="0 0 280 115" width="420">', x0=10;
+  [1,2,3].forEach(function(n){
+    for(var r=0;r<n;r++)for(var c=0;c<n+1;c++) s+='<rect x="'+(x0+c*20)+'" y="'+(80-(r+1)*20)+'" width="20" height="20" fill="#dfe6f7" stroke="#1d2433" stroke-width="1.5"/>';
+    s+='<text x="'+(x0+(n+1)*10)+'" y="102" text-anchor="middle" font-size="13">'+n+'. obrazec</text>';
+    x0+= (n+1)*20+30;
+  });
+  return s+'</svg>';
+}
+var FIG6='<div class="fig"><svg viewBox="0 0 220 220" width="210"><rect x="20" y="20" width="180" height="180" fill="#dfe6f7" stroke="#1d2433" stroke-width="2.5"/><line x1="80" y1="20" x2="80" y2="200" stroke="#1d2433" stroke-width="2.5"/><line x1="140" y1="20" x2="140" y2="200" stroke="#1d2433" stroke-width="2.5"/></svg></div>';
+var FIG8='<div class="fig"><svg viewBox="0 0 250 285" width="230">'+
+ '<polygon points="40,250 200,250 120,30" fill="#dfe6f7" stroke="#1d2433" stroke-width="2.5"/>'+
+ '<line x1="40" y1="250" x2="167.5" y2="160.7" stroke="#2f5bd3" stroke-width="2.5"/>'+
+ '<path d="M108.6,61.3 A33,33 0 0 0 131.4,61.3" fill="none" stroke="#d64545" stroke-width="2"/>'+
+ '<text x="120" y="88" text-anchor="middle" font-size="15" fill="#d64545">40°</text>'+
+ '<text x="30" y="270" font-size="17" font-weight="700">A</text><text x="200" y="270" font-size="17" font-weight="700">B</text>'+
+ '<text x="114" y="22" font-size="17" font-weight="700">C</text><text x="174" y="158" font-size="17" font-weight="700">D</text>'+
+ '</svg></div>';
+var FIG11=(function(){
+  var d=[['Po',40],['Út',25],['St',35],['Čt',50],['Pá',null]], s='<div class="fig"><svg viewBox="0 0 360 245" width="400">';
+  for(var v=0;v<=60;v+=10){var y=200-v*3;s+='<line x1="40" y1="'+y+'" x2="350" y2="'+y+'" stroke="#d9dee8"/><text x="32" y="'+(y+5)+'" text-anchor="end" font-size="12">'+v+'</text>';}
+  d.forEach(function(b,j){var x=55+j*60;
+    if(b[1]!=null) s+='<rect x="'+x+'" y="'+(200-b[1]*3)+'" width="40" height="'+(b[1]*3)+'" fill="#2f5bd3"/>';
+    else s+='<rect x="'+x+'" y="80" width="40" height="120" fill="none" stroke="#5b6475" stroke-dasharray="5 4"/><text x="'+(x+20)+'" y="146" text-anchor="middle" font-size="26" fill="#5b6475">?</text>';
+    s+='<text x="'+(x+20)+'" y="220" text-anchor="middle" font-size="14">'+b[0]+'</text>';});
+  s+='<line x1="40" y1="200" x2="350" y2="200" stroke="#1d2433" stroke-width="1.5"/><text x="12" y="14" font-size="12">počet zmrzlin</text>';
+  return s+'</svg></div>';
+})();
+
+var TEST={
+  storeKey:'cvicny-test-matematika-1', minutes:85, max:50,
+  blocks:[
+  {key:'1',pts:1,type:'time',ans:'15:04',show:'15:04',unit:'(zapiš jako hh:mm)',
+   prompt:'Rodina vyjela na dovolenou v <b>8:37</b>. Samotná jízda autem trvala <b>5 hodin 40 minut</b>. Cestou měli jednu přestávku na oběd, která trvala <b>47 minut</b>.<br>V kolik hodin dorazili do cíle?',
+   solution:'8:37 + 5 h 40 min = 14:17<br>14:17 + 47 min = <b>15:04</b>'},
+
+  {intro:'<span class="lab">Úloha 2</span>Vypočtěte a výsledek zapište <b>zlomkem v základním tvaru</b> nebo celým číslem.'},
+  {key:'2.1',pts:1,type:'num',ans:-1/3,show:'−'+fr(1,3),
+   prompt:'<div class="math">'+fr(7,4)+' : '+fr(21,8)+' − 1 =</div>',
+   solution:fr(7,4)+' · '+fr(8,21)+' = '+fr(56,84)+' = '+fr(2,3)+'<br>'+fr(2,3)+' − 1 = <b>−'+fr(1,3)+'</b>'},
+  {key:'2.2',pts:1,type:'num',ans:-7/8,show:'−'+fr(7,8),
+   prompt:'<div class="math">'+fr(7,36)+' · (−4,5) =</div>',
+   solution:'−4,5 = −'+fr(9,2)+'<br>'+fr(7,36)+' · (−'+fr(9,2)+') = −'+fr(63,72)+' = <b>−'+fr(7,8)+'</b> (krátíme 9)'},
+  {key:'2.3',pts:2,type:'num',postup:true,ans:0.5,show:fr(1,2),
+   prompt:'<div class="math">('+fr(3,4)+' − '+fr(5,6)+') · '+fr(12,5)+' + '+fr(7,10)+' =</div>',
+   solution:'Závorka: '+fr(9,12)+' − '+fr(10,12)+' = −'+fr(1,12)+'<br>−'+fr(1,12)+' · '+fr(12,5)+' = −'+fr(1,5)+'<br>−'+fr(1,5)+' + '+fr(7,10)+' = −'+fr(2,10)+' + '+fr(7,10)+' = '+fr(5,10)+' = <b>'+fr(1,2)+'</b>'},
+
+  {intro:'<span class="lab">Úloha 3</span>Mocninu můžeš zapsat jako <b>x^2</b> nebo <b>x²</b>.'},
+  {key:'3.1',pts:1,type:'expr',ans:'49-16b^2',vars:['b'],factor:true,wide:true,show:'(7 − 4b)(7 + 4b)',
+   prompt:'Rozložte na součin pomocí vzorce:<div class="math">49 − 16b² =</div>',
+   solution:'Vzorec a² − b² = (a − b)(a + b)<br>49 = 7², 16b² = (4b)²  →  <b>(7 − 4b)(7 + 4b)</b>'},
+  {key:'3.2',pts:1,type:'expr',ans:'9m^2-6m+1',vars:['m'],noParen:true,wide:true,show:'9m² − 6m + 1',
+   prompt:'Umocněte a výsledek zapište bez závorek:<div class="math">9 · (m − '+fr(1,3)+')² =</div>',
+   solution:'(m − '+fr(1,3)+')² = m² − 2·m·'+fr(1,3)+' + '+fr(1,9)+' = m² − '+fr(2,3)+'m + '+fr(1,9)+'<br>krát 9: <b>9m² − 6m + 1</b>'},
+  {key:'3.3',pts:2,type:'expr',postup:true,ans:'4x-2',vars:['x'],noParen:true,wide:true,show:'4x − 2',
+   prompt:'Zjednodušte (výsledek bez závorek):<div class="math">(2 + x)(2 − x) + 2(x² − 3) − x(x − 4) =</div>',
+   solution:'(2 + x)(2 − x) = 4 − x²<br>2(x² − 3) = 2x² − 6<br>−x(x − 4) = −x² + 4x<br>Sečteme: 4 − x² + 2x² − 6 − x² + 4x = <b>4x − 2</b>'},
+
+  {intro:'<span class="lab">Úloha 4</span>Řešte rovnice. (Zkoušku psát nemusíte.)'},
+  {key:'4.1',pts:2,type:'num',postup:true,ans:6.5,pre:'x = ',show:'x = 6,5 (= '+fr(13,2)+')',
+   prompt:'<div class="math">3 + '+fr('x − 4',6)+' − '+fr('x',12)+' = '+fr('x + 5',4)+'</div>',
+   solution:'Vynásobíme 12: 36 + 2(x − 4) − x = 3(x + 5)<br>36 + 2x − 8 − x = 3x + 15<br>28 + x = 3x + 15<br>13 = 2x → <b>x = 6,5</b>'},
+  {key:'4.2',pts:2,type:'pair',postup:true,vars:['x','y'],ans:[3,1],show:'x = 3, y = 1',
+   prompt:'<div class="math">3x − 2y = 7<br>2x + y = 7</div>',
+   solution:'Z 2. rovnice: y = 7 − 2x<br>Dosadíme: 3x − 2(7 − 2x) = 7 → 3x − 14 + 4x = 7 → 7x = 21 → <b>x = 3</b><br>y = 7 − 6 = <b>1</b><br><span class="small">(1 bod dostaneš, když máš správně jen jednu neznámou.)</span>'},
+
+  {intro:'<span class="lab">Výchozí text k úloze 5</span>Plavecký bazén nabízí dvě možnosti:<br>• <b>Člen klubu</b> zaplatí jednou za rok poplatek <b>800 Kč</b> a potom <b>90 Kč</b> za každý vstup.<br>• <b>Nečlen</b> platí <b>130 Kč</b> za každý vstup.'},
+  {key:'5.1',pts:1,type:'expr',ans:'800+90x',vars:['x'],wide:true,show:'800 + 90x',
+   prompt:'Zapište výrazem s proměnnou <b>x</b>, kolik korun zaplatí člen klubu za rok, pokud do bazénu přijde <b>x</b>-krát.',
+   solution:'Poplatek 800 Kč + 90 Kč za každý z x vstupů → <b>800 + 90x</b>'},
+  {key:'5.2',pts:2,type:'num',ans:20,unit:'návštěv',show:'20 návštěv',
+   prompt:'Při kolika návštěvách za rok zaplatí člen i nečlen <b>stejně</b>?',
+   solution:'130x = 800 + 90x<br>40x = 800 → <b>x = 20</b>'},
+
+  {intro:'<span class="lab">Výchozí text a obrázek k úloze 6</span>Čtverec je složen ze <b>tří shodných obdélníků</b>. Obvod jednoho obdélníku je <b>32 cm</b>.'+FIG6},
+  {key:'6.1',pts:1,type:'num',ans:12,unit:'cm',show:'12 cm',
+   prompt:'Vypočtěte v cm délku <b>delší strany</b> jednoho obdélníku.',
+   solution:'Kratší strana = k, delší = 3k (tři kratší strany dají stranu čtverce).<br>Obvod: 2·(3k + k) = 8k = 32 → k = 4 cm<br>Delší strana = 3 · 4 = <b>12 cm</b>'},
+  {key:'6.2',pts:2,type:'num',ans:80,unit:'cm',show:'80 cm',
+   prompt:'Všechny tři obdélníky položíme za sebe tak, že se dotýkají <b>kratšími stranami</b>. Vznikne dlouhý pás. Vypočtěte v cm <b>obvod pásu</b>.',
+   solution:'Pás má délku 3 · 12 = 36 cm a šířku 4 cm.<br>Obvod = 2 · (36 + 4) = <b>80 cm</b>'},
+
+  {intro:'<span class="lab">Výchozí text k úloze 7</span>Povrch krychle je <b>96 cm²</b>.'},
+  {key:'7.1',pts:1,type:'num',ans:4,unit:'cm',show:'4 cm',
+   prompt:'Vypočtěte v cm délku hrany krychle.',
+   solution:'Krychle má 6 stěn: 96 : 6 = 16 cm² na jednu stěnu.<br>a² = 16 → <b>a = 4 cm</b>'},
+  {key:'7.2',pts:2,type:'num',ans:224,unit:'cm²',show:'224 cm²',
+   prompt:'Tři takové krychle slepíme <b>za sebou</b> do kvádru. Vypočtěte v cm² <b>povrch kvádru</b>.',
+   solution:'Kvádr 4 cm × 4 cm × 12 cm.<br>S = 2 · (4·4 + 4·12 + 4·12) = 2 · (16 + 48 + 48) = <b>224 cm²</b><br><span class="small">Jinak: 3 krychle mají 18 stěn, 4 stěny se slepily (zmizely) → 14 · 16 = 224.</span>'},
+
+  {intro:'<span class="lab">Výchozí text a obrázek k úloze 8</span>Trojúhelník ABC je <b>rovnoramenný se základnou AB</b>. Úhel při vrcholu C má velikost <b>40°</b>. Úsečka AD je <b>osa úhlu</b> BAC (dělí ho na dvě stejné části). Úhly <b>neměřte</b>, vypočtěte je.'+FIG8},
+  {key:'8.1',pts:1,type:'num',ans:70,unit:'°',show:'70°',
+   prompt:'Vypočtěte velikost úhlu <b>BAC</b>.',
+   solution:'Úhly při základně jsou stejné: (180° − 40°) : 2 = <b>70°</b>'},
+  {key:'8.2',pts:2,type:'num',ans:75,unit:'°',show:'75°',
+   prompt:'Vypočtěte velikost úhlu <b>ADB</b>.',
+   solution:'Úhel DAB = 70° : 2 = 35°, úhel ABD = 70°.<br>V trojúhelníku ABD: 180° − 35° − 70° = <b>75°</b>'},
+
+  {key:'9',pts:3,type:'self',
+   prompt:'Narýsuj úsečku <b>AB</b>, |AB| = <b>6 cm</b>. Bodem B veď přímku <b>p</b>, která svírá s úsečkou AB úhel <b>60°</b>.<br>Vrchol <b>C</b> trojúhelníku ABC leží na přímce p a platí |AC| = <b>5,5 cm</b>.<br>Sestroj <b>všechny</b> trojúhelníky ABC, které splňují zadání, a označ je (C₁, C₂).',
+   selfOpts:[[3,'oba trojúhelníky přesně a označené'],[2,'oba, ale malá nepřesnost nebo chybí označení'],[1,'jen jeden trojúhelník'],[0,'jinak']],
+   solution:'<b>Postup:</b> 1) úsečka AB = 6 cm; 2) úhel 60° s vrcholem B → přímka p; 3) kružnice se středem A a poloměrem 5,5 cm; 4) kružnice protne p ve <b>dvou bodech</b> C₁ a C₂ → <b>2 řešení</b>.<br><b>Kontrola měřením:</b> |BC₁| ≈ 4,8 cm a |BC₂| ≈ 1,2 cm.'},
+  {key:'10',pts:2,type:'self',
+   prompt:'Bod <b>S</b> je průsečík úhlopříček kosočtverce ABCD. Úhlopříčka <b>AC</b> měří <b>6 cm</b>, úhlopříčka <b>BD</b> měří <b>8 cm</b>.<br>Narýsuj kosočtverec ABCD.',
+   selfOpts:[[2,'kosočtverec přesně a označený'],[1,'malá nepřesnost'],[0,'jinak']],
+   solution:'<b>Postup:</b> úhlopříčky kosočtverce jsou na sebe <b>kolmé</b> a navzájem se půlí. Narýsuj AC = 6 cm, střed S, kolmici v S a na ni na obě strany 4 cm → body B a D.<br><b>Kontrola:</b> každá strana měří <b>5 cm</b> (3² + 4² = 5²).'},
+
+  {intro:'<span class="lab">Výchozí text a graf k úloze 11</span>Graf ukazuje, kolik zmrzlin prodal stánek od pondělí do čtvrtka. Údaj za pátek v grafu chybí.<br>Za celý týden (pondělí až pátek) se prodalo celkem <b>200 zmrzlin</b>.'+FIG11},
+  {key:'11',pts:4,type:'multi',scheme:{3:4,2:2},
+   prompt:'Rozhodněte o každém tvrzení, zda je pravdivé (ANO), či nikoli (NE). <span class="small">(3 správně = 4 b., 2 správně = 2 b.)</span>',
+   items:[
+    {key:'11.1',text:'V pátek se prodalo stejně zmrzlin jako ve čtvrtek.',ans:true},
+    {key:'11.2',text:'V úterý se prodala méně než osmina všech zmrzlin prodaných za týden.',ans:false},
+    {key:'11.3',text:'Průměrně se prodalo 40 zmrzlin za den.',ans:true}],
+   solution:'Pátek: 200 − (40 + 25 + 35 + 50) = 50.<br>11.1: 50 = 50 → <b>ANO</b><br>11.2: osmina z 200 je 25, v úterý přesně 25 → není to méně → <b>NE</b><br>11.3: 200 : 5 = 40 → <b>ANO</b>'},
+
+  {key:'12',pts:2,type:'choice',ans:1,
+   prompt:'Při rychlosti stahování <b>40 Mb/s</b> trvá stažení hry <b>45 minut</b>.<br>Jak dlouho bude trvat stažení stejné hry při rychlosti <b>60 Mb/s</b>?',
+   opts:['25 minut','30 minut','35 minut','67,5 minuty','jiný počet minut'],
+   solution:'Nepřímá úměrnost: rychlost 1,5× větší → čas 1,5× kratší.<br>45 : 1,5 = <b>30 minut</b>'},
+  {key:'13',pts:2,type:'choice',ans:2,
+   prompt:'Na trhu stojí 1 kg sýra stejně jako 6 kg jablek a 1 kg ořechů stejně jako 15 kg jablek.<br>Kolik kg sýra koupíme za stejnou cenu jako <b>4 kg ořechů</b>?',
+   opts:['8 kg','9 kg','10 kg','12 kg','15 kg'],
+   solution:'4 kg ořechů = 4 · 15 = 60 kg jablek.<br>60 kg jablek = 60 : 6 = <b>10 kg sýra</b>'},
+  {key:'14',pts:2,type:'choice',ans:2,
+   prompt:'Na turnaji hrálo <b>72 hráčů</b> v <b>15 týmech</b>. Každý tým měl buď 4, nebo 6 hráčů a každý hráč byl právě v jednom týmu.<br>Jaká část všech hráčů hrála v <b>šestičlenných</b> týmech?',
+   opts:[fr(1,3),fr(2,5),fr(1,2),fr(3,5),'jiná část'],
+   solution:'Kdyby měly všechny týmy 4 hráče: 15 · 4 = 60. Chybí 12 hráčů, každý šestičlenný tým má o 2 víc → 6 týmů po 6.<br>6 · 6 = 36 hráčů; 36 : 72 = <b>'+fr(1,2)+'</b>'},
+
+  {intro:'<span class="lab">Výchozí text k úloze 15</span>Třída s <b>25 žáky</b> jela na výlet. Celkové náklady byly <b>15 000 Kč</b>. Každý žák zaplatil <b>480 Kč</b>, zbytek doplatila škola.'},
+  {key:'15',pts:6,type:'multi',perItem:2,
+   prompt:'Přiřaďte ke každé úloze (15.1–15.3) správný výsledek (A–F).',
+   opts:['20 %','25 %','30 %','40 %','60 %','jiný výsledek'],
+   items:[
+    {key:'15.1',text:'Kolik procent celkových nákladů zaplatila škola?',ans:0},
+    {key:'15.2',text:'Náklady na dopravu a na ubytování byly v poměru <b>3 : 5</b>. O kolik procent byla doprava levnější než ubytování?',ans:3},
+    {key:'15.3',text:'Vstupné do muzea stálo pro jednoho žáka 120 Kč, se skupinovou slevou zaplatil každý 90 Kč. O kolik procent bylo vstupné zlevněno?',ans:1}],
+   solution:'15.1: žáci 25 · 480 = 12 000 Kč, škola 3 000 Kč; 3 000 : 15 000 = 0,2 → <b>20 % (A)</b><br>15.2: rozdíl 2 díly z 5 dílů ubytování → 2 : 5 = 0,4 → <b>40 % (D)</b><br>15.3: sleva 30 Kč ze 120 Kč → 30 : 120 = 0,25 → <b>25 % (B)</b>'},
+
+  {intro:'<span class="lab">Výchozí text a obrázek k úloze 16</span>Obrazce jsou složené ze stejných čtverečků se stranou <b>1 cm</b>. První obrazec má 1 řadu po 2 čtverečcích, druhý 2 řady po 3 čtverečcích, třetí 3 řady po 4 čtverečcích. Stejně se pokračuje dál.<div class="fig">'+gridFig()+'</div>'},
+  {key:'16.1',pts:1,type:'num',ans:30,unit:'čtverečků',show:'30',
+   prompt:'Z kolika čtverečků je složen <b>5. obrazec</b>?',
+   solution:'n-tý obrazec má n řad po (n + 1) čtverečcích. 5 · 6 = <b>30</b>'},
+  {key:'16.2',pts:1,type:'num',ans:26,unit:'cm',show:'26 cm',
+   prompt:'Jaký je obvod <b>6. obrazce</b> v cm?',
+   solution:'6. obrazec je obdélník 6 cm × 7 cm. Obvod = 2 · (6 + 7) = <b>26 cm</b>'},
+  {key:'16.3',pts:2,type:'num',ans:10,unit:'. obrazec',show:'10. obrazec',
+   prompt:'Kolikátý obrazec je složen ze <b>110 čtverečků</b>?',
+   solution:'Hledáme n · (n + 1) = 110 → 10 · 11 = 110 → <b>10. obrazec</b>'}
+  ]
+};
+
+</script>
+</body>
+</html>
