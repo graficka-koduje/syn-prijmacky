@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intervaly na číselné ose · Přijímačky 2027</title>
+<style>
+:root{--board:#223B32;--line:#3B5A4C;--chalk:#DCE7E0;--paper:#FBF7EE;--ink:#2B2A24;--soft:#6B6A5F;--math:#4E86A4;--math-soft:#DCEAF0;--gold:#E4B95B;--good:#4F8F63;--good-soft:#E4F0E7;--bad:#C1584A;--bad-soft:#F6E4E1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--chalk);font-family:"Segoe UI",-apple-system,Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:20px 14px 60px}
+h1{font-family:"Segoe Print","Comic Sans MS",cursive;font-size:28px;margin:0 0 4px}
+h2{font-family:"Segoe Print","Comic Sans MS",cursive;font-size:22px;margin:28px 0 10px}
+a{color:var(--gold)}
+.card{background:var(--paper);color:var(--ink);border-radius:12px;padding:16px;margin:12px 0}
+.rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rule div{background:var(--math-soft);border-radius:10px;padding:12px;text-align:center;font-size:17px}
+.big{font-size:30px;font-weight:700;display:block}
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+button{font-family:inherit;cursor:pointer;border:2px solid var(--math);background:#fff;color:var(--ink);border-radius:10px;font-size:22px;height:52px}
+button.on{background:var(--math);color:#fff}
+input[type=range]{width:100%}
+.ner{font-size:28px;font-weight:700;margin:6px 0}
+.int{font-size:34px;font-weight:700;color:var(--math)}
+.note{color:var(--soft);font-size:16px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{font-size:22px;height:56px}
+.opts button.ok{background:var(--good-soft);border-color:var(--good)}
+.opts button.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb{min-height:28px;font-size:17px;margin-top:8px;font-weight:600}
+.next{background:var(--gold);border-color:var(--gold);font-size:18px;width:100%;margin-top:8px}
+.score{text-align:right;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="./">← zpět na tréninkový deník</a></p>
+<h1>Intervaly na číselné ose</h1>
+
+<div class="card">
+<div class="rule">
+<div><span class="big">● ⟨ ⟩</span><b>patří</b><br>≤ ≥</div>
+<div><span class="big">○ ( )</span><b>nepatří</b><br>&lt; &gt;</div>
+</div>
+<p class="note" style="margin:10px 0 0;text-align:center"><b>∞</b> → vždy kulatá závorka &nbsp;·&nbsp; <b>kulatá</b> = jako <b>kroužek</b></p>
+</div>
+
+<h2>Vyzkoušej</h2>
+<div class="card">
+<div class="signs" id="sg"><button data-s="&gt;">&gt;</button><button data-s="≥">≥</button><button data-s="&lt;">&lt;</button><button data-s="≤">≤</button></div>
+<input type="range" id="a" min="-4" max="4" step="1" value="2" aria-label="Číslo">
+<div class="ner" id="ner"></div>
+<svg width="100%" viewBox="0 0 380 110" id="osa" role="img" aria-label="Číselná osa"></svg>
+<div class="int" id="int"></div>
+<div class="note" id="pat"></div>
+</div>
+
+<h2>Který zápis je správný?</h2>
+<div class="card">
+<div class="score" id="score"></div>
+<div class="ner" id="q"></div>
+<svg width="100%" viewBox="0 0 380 110" id="qosa" role="img" aria-label="Číselná osa k úloze"></svg>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<button class="next" id="next">Další →</button>
+</div>
+</div>
+
+<script>
+const f=n=>(n<0?'−':'')+Math.abs(n);
+const X=n=>190+n*32;
+const C='#4E86A4';
+function axis(a,s,show){
+const inc=(s==='≥'||s==='≤'),right=(s==='>'||s==='≥');
+let g='<line x1="16" y1="70" x2="364" y2="70" stroke="#6B6A5F" stroke-width="1.5"/>';
+for(let n=-5;n<=5;n++){g+='<line x1="'+X(n)+'" y1="63" x2="'+X(n)+'" y2="77" stroke="#6B6A5F" stroke-width="1.5"/><text x="'+X(n)+'" y="98" text-anchor="middle" font-size="15" fill="#2B2A24">'+f(n)+'</text>';}
+if(!show)return g;
+const xa=X(a);
+g+=right?'<line x1="'+xa+'" y1="40" x2="350" y2="40" stroke="'+C+'" stroke-width="5"/><polygon points="364,40 348,32 348,48" fill="'+C+'"/>':'<line x1="30" y1="40" x2="'+xa+'" y2="40" stroke="'+C+'" stroke-width="5"/><polygon points="16,40 32,32 32,48" fill="'+C+'"/>';
+g+='<line x1="'+xa+'" y1="40" x2="'+xa+'" y2="70" stroke="'+C+'" stroke-width="2"/><circle cx="'+xa+'" cy="40" r="9" stroke="'+C+'" stroke-width="3" fill="'+(inc?C:'#fff')+'"/>';
+return g;
+}
+function iv(a,s){const inc=(s==='≥'||s==='≤'),right=(s==='>'||s==='≥');return right?((inc?'⟨':'(')+f(a)+', ∞)'):('(−∞, '+f(a)+(inc?'⟩':')'));}
+
+let s='>';const A=document.getElementById('a');
+function draw(){
+const a=+A.value,inc=(s==='≥'||s==='≤');
+document.getElementById('ner').textContent='x '+s+' '+f(a);
+document.getElementById('osa').innerHTML=axis(a,s,true);
+document.getElementById('int').textContent=iv(a,s);
+document.getElementById('pat').innerHTML='Číslo <b>'+f(a)+'</b> '+(inc?'<b>patří</b> → plná tečka, lomená závorka':'<b>nepatří</b> → prázdný kroužek, kulatá závorka');
+document.querySelectorAll('#sg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+}
+document.querySelectorAll('#sg button').forEach(b=>b.onclick=()=>{s=b.dataset.s;draw();});
+A.oninput=draw;draw();
+
+const S=['>','≥','<','≤'];let ok=0,total=0,done=false;
+function newQ(){
+done=false;const a=Math.floor(Math.random()*9)-4,qs=S[Math.floor(Math.random()*4)];
+document.getElementById('q').textContent='x '+qs+' '+f(a);
+document.getElementById('qosa').innerHTML=axis(a,qs,false);
+document.getElementById('fb').textContent='';
+const right=iv(a,qs);
+const wrong=new Set();S.forEach(t=>{if(t!==qs)wrong.add(iv(a,t));});
+let opts=[right,...[...wrong].sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+const box=document.getElementById('opts');box.innerHTML='';
+opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+if(done)return;done=true;total++;
+if(o===right){ok++;b.classList.add('ok');document.getElementById('fb').textContent='Správně!';}
+else{b.classList.add('no');[...box.children].forEach(c=>{if(c.textContent===right)c.classList.add('ok');});document.getElementById('fb').textContent='Ne – správně je '+right;}
+document.getElementById('qosa').innerHTML=axis(a,qs,true);
+document.getElementById('score').textContent=ok+' / '+total+' správně';
+};box.appendChild(b);});
+}
+document.getElementById('next').onclick=newQ;newQ();
+</script>
+</body>
+</html>
